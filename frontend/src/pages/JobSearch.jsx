@@ -2,12 +2,25 @@ import { useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import "./JobSearch.css";
 import { parseApiDate } from "../utils/dates";
+import { getExternalJobUrl } from "../utils/shareJob";
+import ShareJobButton from "../components/ShareJobButton";
 import AiJobMatches from "../components/AiJobMatches";
 import { getExternalJobUrl } from "../utils/shareJob";
 import ShareJobButton from "../components/ShareJobButton";
 import AlreadyApplied from "../components/AlreadyApplied";
 import useAppliedJobs from "../hooks/useAppliedJobs";
 import { getApplicationJobId } from "../utils/applications";
+
+// Recruiter postings use the same shape as external jobs in the list and details view.
+const toDirectJob = (posting) => ({
+  ...posting,
+  direct: true,
+  guid: posting.id,
+  companyName: posting.company_name,
+  employmentType: posting.employment_type,
+  locationRestrictions: [posting.location],
+  excerpt: posting.description,
+});
 
 // Recruiter postings use the same shape as external jobs in the list and details view.
 const toDirectJob = (posting) => ({
