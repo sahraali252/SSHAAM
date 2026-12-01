@@ -126,7 +126,7 @@ function JobSearch() {
         if (!controller.signal.aborted) {
           setPostings(data);
         }
-      } catch (error) {
+      } catch {
         if (!controller.signal.aborted) {
           setPostingsError(
             "Direct postings are temporarily unavailable. You can still browse external listings."

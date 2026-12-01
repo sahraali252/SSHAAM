@@ -1,0 +1,106 @@
+
+> frontend@0.0.0 test
+> vitest run --reporter=verbose
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.0 [39m[90m/Users/hibat/Documents/GitHub/SSHAAM/frontend[39m
+
+ [32m✓[39m src/components/ShareJobButton.test.jsx[2m > [22mopens a menu with Copy link, Email and LinkedIn[32m 147[2mms[22m[39m
+ [32m✓[39m src/components/ShareJobButton.test.jsx[2m > [22mcopies the posting link and shows Link copied! for about 2 seconds[32m 78[2mms[22m[39m
+ [32m✓[39m src/components/AiJobMatches.test.jsx[2m > [22mrenders AI job matches sorted by score with skills and reasons[32m 190[2mms[22m[39m
+ [32m✓[39m src/components/AiJobMatches.test.jsx[2m > [22mlinks each match to the existing apply flow for that posting[32m 41[2mms[22m[39m
+ [32m✓[39m src/pages/DuplicateApplication.test.jsx[2m > [22mapply page shows Already applied with the status instead of the Apply button[32m 39[2mms[22m[39m
+ [32m✓[39m src/pages/DuplicateApplication.test.jsx[2m > [22mapply page recognizes an existing application from a different link to the same Himalayas job[32m 33[2mms[22m[39m
+ [32m✓[39m src/components/AiJobMatches.test.jsx[2m > [22mshows a friendly error when the AI service is unavailable (503)[32m 28[2mms[22m[39m
+ [32m✓[39m src/components/AiJobMatches.test.jsx[2m > [22mshows the backend message when there is no resume (400)[32m 12[2mms[22m[39m
+ [32m✓[39m src/components/AiJobMatches.test.jsx[2m > [22mshows the friendly message when there are no active postings[32m 10[2mms[22m[39m
+ [32m✓[39m src/components/AiJobMatches.test.jsx[2m > [22mshows only the top 4 matches, best first[32m 17[2mms[22m[39m
+ [32m✓[39m src/pages/ShareJobPosting.test.jsx[2m > [22mopens the shared recruiter posting's details from /jobs?posting=<id>[32m 204[2mms[22m[39m
+ [32m✓[39m src/pages/ShareJobPosting.test.jsx[2m > [22mshows that a shared job is no longer available when the id is unknown[32m 44[2mms[22m[39m
+ [32m✓[39m src/components/ShareJobButton.test.jsx[2m > [22mshows an error message when the clipboard is unavailable[32m 48[2mms[22m[39m
+ [32m✓[39m src/components/ShareJobButton.test.jsx[2m > [22mbuilds an email link with the job details and the encoded URL[32m 22[2mms[22m[39m
+ [32m✓[39m src/components/ShareJobButton.test.jsx[2m > [22mopens LinkedIn sharing in a new tab with the encoded URL[32m 14[2mms[22m[39m
+ [32m✓[39m src/components/ShareJobButton.test.jsx[2m > [22mcloses the menu on Escape and on an outside click[32m 14[2mms[22m[39m
+ [32m✓[39m src/components/ShareJobButton.test.jsx[2m > [22mshares a ready-made url when one is passed instead of the ?posting= link[32m 5[2mms[22m[39m
+ [32m✓[39m src/pages/ResumeUpload.test.jsx[2m > [22mshows AI feedback as cards after clicking Get AI Feedback[33m 314[2mms[22m[39m
+ [32m✓[39m src/pages/ApplicationTracking.test.jsx[2m > [22mUS-11 acceptance: shows history, status counts and submission activity together[33m 328[2mms[22m[39m
+ [32m✓[39m src/pages/DuplicateApplication.test.jsx[2m > [22mapply page sends the normalized job id and then shows Already applied[32m 198[2mms[22m[39m
+ [32m✓[39m src/pages/DuplicateApplication.test.jsx[2m > [22mapply page treats a 400 duplicate response as Already applied[32m 51[2mms[22m[39m
+ [32m✓[39m src/pages/DuplicateApplication.test.jsx[2m > [22mapply page treats a 409 duplicate response as Already applied[32m 18[2mms[22m[39m
+ [32m✓[39m src/components/MockInterview.test.jsx[2m > [22mshows a Practice interview button on each application card[33m 309[2mms[22m[39m
+ [32m✓[39m src/components/MockInterview.test.jsx[2m > [22mrequests the interview for that application with the saved job details[32m 53[2mms[22m[39m
+ [32m✓[39m src/pages/ApplicationTracking.test.jsx[2m > [22mshows zero analytics and the existing empty-history message[32m 41[2mms[22m[39m
+ [32m✓[39m src/pages/ApplicationTracking.test.jsx[2m > [22mshows loading without premature zero metrics[32m 2[2mms[22m[39m
+ [32m✓[39m src/pages/ApplicationTracking.test.jsx[2m > [22mrequires login without requesting application data[32m 4[2mms[22m[39m
+ [32m✓[39m src/pages/ApplicationTracking.test.jsx[2m > [22mhandles an unsuccessful history response (401)[32m 6[2mms[22m[39m
+ [32m✓[39m src/pages/ApplicationTracking.test.jsx[2m > [22mhandles an unsuccessful history response (403)[32m 4[2mms[22m[39m
+ [32m✓[39m src/pages/ApplicationTracking.test.jsx[2m > [22mhandles an unsuccessful history response (500)[32m 13[2mms[22m[39m
+ [32m✓[39m src/pages/ApplicationTracking.test.jsx[2m > [22mhandles an unsuccessful history response (200)[32m 10[2mms[22m[39m
+ [32m✓[39m src/pages/ShareJobPosting.test.jsx[2m > [22mdoes not open external listings from ?posting= and hides Share when they have no himalayas.app URL[32m 48[2mms[22m[39m
+ [32m✓[39m src/pages/ShareJobPosting.test.jsx[2m > [22mhides Share on an external job card without a usable URL[32m 39[2mms[22m[39m
+ [32m✓[39m src/pages/ShareJobPosting.test.jsx[2m > [22mshares a Himalayas job with its himalayas.app URL, not the ?posting= link[32m 47[2mms[22m[39m
+ [32m✓[39m src/pages/ResumeUpload.test.jsx[2m > [22mshows a friendly error when the AI service is unavailable (503)[32m 30[2mms[22m[39m
+ [32m✓[39m src/pages/ResumeUpload.test.jsx[2m > [22mshows the backend reason when the resume has no readable text (400)[32m 22[2mms[22m[39m
+ [32m✓[39m src/pages/ResumeUpload.test.jsx[2m > [22mdoes not crash when the server cannot be reached or returns partial data[32m 75[2mms[22m[39m
+ [32m✓[39m src/pages/ResumeUpload.test.jsx[2m > [22mhides the AI feedback button until a resume is uploaded[32m 9[2mms[22m[39m
+ [32m✓[39m src/pages/JobSeekerNavigation.test.jsx[2m > [22mlogin lands job_seeker on the correct workspace[32m 284[2mms[22m[39m
+ [32m✓[39m src/pages/JobSeekerNavigation.test.jsx[2m > [22mlogin lands recruiter on the correct workspace[32m 43[2mms[22m[39m
+ [32m✓[39m src/pages/JobSeekerNavigation.test.jsx[2m > [22mguards job-seeker routes before mounting their contents (false)[32m 2[2mms[22m[39m
+ [32m✓[39m src/pages/JobSeekerNavigation.test.jsx[2m > [22mguards job-seeker routes before mounting their contents (true)[32m 1[2mms[22m[39m
+ [32m✓[39m src/components/MockInterview.test.jsx[2m > [22mlists all 10 questions line by line with their type, without step navigation[32m 39[2mms[22m[39m
+ [32m✓[39m src/components/MockInterview.test.jsx[2m > [22mshows and hides each question's tip independently[32m 68[2mms[22m[39m
+ [32m✓[39m src/pages/ShareJobPosting.test.jsx[2m > [22mkeeps the ?posting= link for recruiter postings next to Himalayas jobs in the list[32m 39[2mms[22m[39m
+ [32m✓[39m src/pages/ShareJobPosting.test.jsx[2m > [22mlets recruiters share active postings only[32m 86[2mms[22m[39m
+ [32m✓[39m src/pages/DuplicateApplication.test.jsx[2m > [22mjob details view replaces Apply with Already applied for applied jobs only[32m 44[2mms[22m[39m
+ [32m✓[39m src/pages/DuplicateApplication.test.jsx[2m > [22mAI match cards and recruiter opportunity cards show Already applied[32m 30[2mms[22m[39m
+ [32m✓[39m src/pages/DuplicateApplication.test.jsx[2m > [22mevery entry point sends the same job id for the same recruiter posting[32m 90[2mms[22m[39m
+ [32m✓[39m src/pages/DuplicateApplication.test.jsx[2m > [22mHimalayas jobs always use the guid page as their job id[32m 30[2mms[22m[39m
+ [32m✓[39m src/components/NotificationCenter.test.jsx[2m > [22mnotification inbox[2m > [22mloads real API paths with the session token and updates read status/count[33m 393[2mms[22m[39m
+ [32m✓[39m src/components/MockInterview.test.jsx[2m > [22mshows the friendly error on 503 and can try again[32m 60[2mms[22m[39m
+ [32m✓[39m src/components/MockInterview.test.jsx[2m > [22mgoes back to the application history[32m 62[2mms[22m[39m
+ [32m✓[39m src/pages/JobSeekerNavigation.test.jsx[2m > [22mredirects legacy dashboard links and keeps navigation active; logout clears the session[32m 21[2mms[22m[39m
+ [32m✓[39m src/pages/JobSeekerNavigation.test.jsx[2m > [22mcombines both sources and preserves the direct application identifier and details[32m 46[2mms[22m[39m
+ [32m✓[39m src/pages/JobSeekerNavigation.test.jsx[2m > [22mpreserves external job details and application payload[32m 24[2mms[22m[39m
+ [32m✓[39m src/components/NotificationCenter.test.jsx[2m > [22mnotification inbox[2m > [22mfilters unread messages and shows a caught-up state after reading them[32m 118[2mms[22m[39m
+ [32m✓[39m src/components/NotificationCenter.test.jsx[2m > [22mnotification inbox[2m > [22mshows an empty state without inventing notifications[32m 33[2mms[22m[39m
+ [32m✓[39m src/pages/JobSeekerNavigation.test.jsx[2m > [22mapplies submitted search filters to direct postings and retains the external endpoint parameters[32m 33[2mms[22m[39m
+ [32m✓[39m src/pages/JobSeekerNavigation.test.jsx[2m > [22mpreserves all Himalayas filters and returning from a detailed view[32m 96[2mms[22m[39m
+ [32m✓[39m src/pages/JobSeekerNavigation.test.jsx[2m > [22mkeeps the other feed usable when external fails[32m 18[2mms[22m[39m
+ [32m✓[39m src/pages/JobSeekerNavigation.test.jsx[2m > [22mkeeps the other feed usable when direct fails[32m 14[2mms[22m[39m
+ [32m✓[39m src/components/NotificationCenter.test.jsx[2m > [22mnotification inbox[2m > [22mkeeps a notification unread when the write fails[32m 62[2mms[22m[39m
+ [32m✓[39m src/components/NotificationCenter.test.jsx[2m > [22mnotification inbox[2m > [22mexplains an expired session and offers login[32m 31[2mms[22m[39m
+ [32m✓[39m src/components/NotificationCenter.test.jsx[2m > [22mnotification inbox[2m > [22mrefreshes the badge automatically and aborts requests on unmount[32m 21[2mms[22m[39m
+ [32m✓[39m src/utils/applicationAnalytics.test.js[2m > [22mapplication analytics[2m > [22mreturns zero counts and no activity for an empty history[32m 1[2mms[22m[39m
+ [32m✓[39m src/utils/applicationAnalytics.test.js[2m > [22mapplication analytics[2m > [22mcounts every existing status without treating under review as applied[32m 0[2mms[22m[39m
+ [32m✓[39m src/utils/applicationAnalytics.test.js[2m > [22mapplication analytics[2m > [22msorts monthly activity, fills gaps across years and normalizes dates to UTC[32m 0[2mms[22m[39m
+ [32m✓[39m src/utils/applicationAnalytics.test.js[2m > [22mapplication analytics[2m > [22mkeeps undated applications in totals without inventing activity dates[32m 0[2mms[22m[39m
+ [32m✓[39m src/utils/shareJob.test.js[2m > [22muses the Himalayas guid as the public job page[32m 1[2mms[22m[39m
+ [32m✓[39m src/utils/shareJob.test.js[2m > [22mfalls back to applicationLink without the utm_source tracking parameter[32m 0[2mms[22m[39m
+ [32m✓[39m src/utils/shareJob.test.js[2m > [22mreturns null when there is no usable himalayas.app URL[32m 0[2mms[22m[39m
+ [32m✓[39m src/utils/shareJob.test.js[2m > [22mkeeps the ?posting= link for recruiter postings[32m 0[2mms[22m[39m
+ [32m✓[39m src/components/NotificationCenter.test.jsx[2m > [22mnotification inbox[2m > [22mloads older notifications on demand[32m 76[2mms[22m[39m
+ [32m✓[39m src/components/NotificationCenter.test.jsx[2m > [22mnotification inbox[2m > [22mcloses the dialog and returns focus to its trigger[32m 39[2mms[22m[39m
+ [32m✓[39m src/components/NotificationCenter.test.jsx[2m > [22mnotification inbox[2m > [22mdoes not request private notifications when signed out[32m 1[2mms[22m[39m
+ [32m✓[39m src/utils/dates.test.js[2m > [22mtreats SQLite timestamps as UTC and respects explicit offsets[32m 1[2mms[22m[39m
+ [32m✓[39m src/utils/dates.test.js[2m > [22mconverts dates for local deadline inputs and tolerates absent dates[32m 0[2mms[22m[39m
+ [32m✓[39m src/pages/JobSearch.test.jsx[2m > [22mdisplays external and direct job listings together[32m 38[2mms[22m[39m
+ [32m✓[39m src/components/NotificationCenter.test.jsx[2m > [22mnotification inbox[2m > [22mlets the owning recruiter send a custom interview invitation[32m 119[2mms[22m[39m
+ [32m✓[39m src/components/NotificationCenter.test.jsx[2m > [22mnotification inbox[2m > [22msends other recruiter status changes to the status endpoint[32m 40[2mms[22m[39m
+ [32m✓[39m src/pages/JobSearch.test.jsx[2m > [22mfilters direct postings by keyword[32m 69[2mms[22m[39m
+ [32m✓[39m src/pages/JobSearch.test.jsx[2m > [22mfilters locations without case sensitivity[32m 15[2mms[22m[39m
+ [32m✓[39m src/pages/JobSearch.test.jsx[2m > [22mfilters direct postings by employment category[32m 13[2mms[22m[39m
+ [32m✓[39m src/pages/JobSearch.test.jsx[2m > [22msends all submitted filters to the backend[32m 14[2mms[22m[39m
+ [32m✓[39m src/pages/JobSearch.test.jsx[2m > [22mshows an empty state when no jobs match[32m 4[2mms[22m[39m
+ [32m✓[39m src/pages/JobSearch.test.jsx[2m > [22mkeeps direct postings available when external listings fail[32m 7[2mms[22m[39m
+ [32m✓[39m src/pages/JobSearch.test.jsx[2m > [22mkeeps external listings available when direct postings fail[32m 6[2mms[22m[39m
+ [32m✓[39m src/pages/RecruiterDashboard.test.jsx[2m > [22mpreserves a posting deadline when editing its title and can clear the deadline[32m 209[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m14 passed[39m[22m[90m (14)[39m
+[2m      Tests [22m [1m[32m89 passed[39m[22m[90m (89)[39m
+[2m   Start at [22m 15:45:03
+[2m   Duration [22m 2.04s[2m (environment 52%, tests 34%, setup 8%, transform 3%, import 2%)[22m
+
+[2mEnvironment [22m [33mjsdom was created 14 times[39m[2m · 7.62s total, 52% of tracked time[22m
+[2m            [22m [2mcreate it once per worker with [22m[33mpool: 'vmThreads'[39m[2m (keeps per-file isolation) or [22m[33misolate: false[39m[2m (shares it across files)[22m
+[2m            [22m [2mlearn more: https://vitest.dev/guide/improving-performance#test-environments[22m
+
