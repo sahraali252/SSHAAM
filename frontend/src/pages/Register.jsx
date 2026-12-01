@@ -57,7 +57,7 @@ function Register() {
       } else {
         setMessage(data.detail || "Unable to create account.");
       }
-    } catch (error) {
+    } catch {
       setMessage("Unable to connect to the server.");
     }
   };
