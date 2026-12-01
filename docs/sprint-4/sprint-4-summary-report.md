@@ -15,7 +15,7 @@
 | Amine Ait Yakoub | 40315369 |
 | Aya Lakhoitri | 40330319 |
 | Melissa Luk | 40089387 |
-| Hiba Tyridini | 40348854 |
+| Hiba Tydrini | 40348854 |
 | Sara Noori | 40224277 |
 
 ## 1. Sprint Objectives
@@ -159,7 +159,8 @@ has not uploaded a resume.
 ### 3.1 Automated Testing
 
 We expanded automated frontend and backend testing to support
-the newly implemented Sprint 4 functionality.
+the newly implemented Sprint 4 functionality and verify that
+existing features continued working correctly.
 
 Backend testing was performed using Pytest, while frontend
 testing was performed using Vitest.
@@ -176,9 +177,41 @@ The automated test coverage includes:
 - Structured AI response validation.
 - External service failures.
 - Frontend loading and error states.
+- Job search and filtering.
+- Professional profile management.
+- Resume management.
+- Notifications and deadline reminders.
 
 Relevant external dependencies were mocked to allow automated
-testing without requiring live AI API credentials.
+testing without requiring live external API credentials.
+
+During final quality assurance, Hiba added 31 backend tests
+and eight frontend tests to improve testing coverage.
+
+| Testing Metric | Initial Result | Final Result |
+|---|---:|---:|
+| Backend tests | 102 | 133 |
+| Frontend tests | 81 | 89 |
+| Frontend test files | 13 | 14 |
+| Total automated tests | 183 | 222 |
+| Backend coverage | 80% | 93% |
+| Frontend statement coverage | Not measured | 68.55% |
+| Failed tests | 0 | 0 |
+
+All 222 automated tests passed during the final local
+regression testing session.
+
+Backend coverage was measured using Pytest-cov, while frontend
+coverage was measured using Vitest and the V8 coverage provider.
+
+The additional job search tests brought JobSearch.jsx
+statement coverage to 97.97%.
+
+Detailed testing scenarios, expected results, actual results,
+coverage measurements and supporting evidence are documented
+in the Acceptance and Regression Testing Report.
+
+**Evidence:** [PR #102](https://github.com/sahraali252/SSHAAM/pull/102)
 
 ### 3.2 Continuous Integration
 
@@ -202,6 +235,14 @@ The updated frontend workflow performs:
 3. Automated frontend testing.
 4. Production building.
 
+Following additional testing and maintenance, both backend
+and frontend CI checks passed for Pull Request #102.
+
+The pull request was successfully merged into main on
+December 1, 2026.
+
+**Evidence:** [PR #102 CI Checks](https://github.com/sahraali252/SSHAAM/pull/102/checks)
+
 ### 3.3 Static Analysis and Maintenance
 
 We integrated Oxlint to automatically identify potential
@@ -213,25 +254,47 @@ errors and additional coding warnings.
 The duplicate declarations were corrected, allowing the
 frontend workflow to complete successfully.
 
-The final recorded frontend quality results were:
+Additional maintenance through PR #101 reduced the number
+of static analysis warnings from 16 to four.
+
+During final quality assurance, an unused exception variable
+was removed from JobSearch.jsx, reducing the remaining
+warnings from four to three.
+
+A dependency security audit also identified two reported
+high-severity vulnerabilities. The affected frontend
+dependencies were updated, and the audit was performed again.
+
+The final recorded quality results were:
 
 | Quality Metric | Result |
 |---|---|
-| Frontend test files | 13/13 passing |
-| Frontend individual tests | 81/81 passing |
+| Backend tests | 133/133 passing |
+| Frontend test files | 14/14 passing |
+| Frontend individual tests | 89/89 passing |
+| Total automated tests | 222/222 passing |
+| Backend coverage | 93% |
+| Frontend statement coverage | 68.55% |
 | Static analysis errors | 0 |
-| Static analysis warnings | 16 |
+| Static analysis warnings | 3 |
+| Reported npm vulnerabilities | 0 |
 | Production build | Successful |
 | Frontend CI workflow | Passed |
-| Backend CI on integrated feature revision | Passed |
+| Backend CI workflow | Passed |
 
-The final feature pull request also reported 102 passing
-backend tests.
+The number of static analysis warnings decreased from
+16 to three, representing an overall reduction of 81.25%.
 
-The remaining 16 static analysis warnings were documented
-as outstanding maintenance issues. Recommended corrective
-activities are described in the Static Analysis and
-Maintenance Report.
+Three React state-in-effect warnings remain in JobSearch.jsx,
+RecruiterDashboard.jsx and RecruiterApplications.jsx.
+
+These warnings were documented as remaining maintenance
+considerations. Larger changes were avoided near the end
+of the sprint to reduce the risk of introducing regressions.
+
+Additional testing and maintenance evidence is available
+through Pull Request #102 and the Acceptance and Regression
+Testing Report.
 
 ### 3.4 Code Reviews
 
@@ -259,6 +322,16 @@ The reviews addressed:
 The two maintenance pull requests, PR #99 and PR #100,
 received formal teammate approval before being merged.
 
+Pull Request #102 included additional automated testing,
+coverage improvements, dependency maintenance and quality
+assurance activities.
+
+Both CI checks passed, and the pull request was successfully
+merged into main on December 1, 2026.
+
+A teammate review was requested from Sahra Ali. Formal
+review approval has not yet been confirmed.
+
 ### 3.5 Repository Organization
 
 We improved repository organization by maintaining separate
@@ -283,13 +356,23 @@ Our detailed quality and maintenance activities are documented in:
 - [Static Analysis and Maintenance Report](static-analysis-report.md)
 - [AI Feature Validation Report](ai-feature-validation.md)
 - [Sprint 4 Work Plan](work-plan.md)
+- [Acceptance and Regression Testing Report](acceptance-and-regression-testing.md)
+- [Backend Testing and Coverage Evidence](testing-evidence/backend-tests.txt)
+- [Frontend Testing Evidence](testing-evidence/frontend-tests.txt)
+- [Frontend Coverage Evidence](testing-evidence/frontend-coverage.txt)
+- [Dependency Security Audit](testing-evidence/security-audit.txt)
+- [Static Analysis Results](testing-evidence/static-analysis.txt)
+- [Production Build Results](testing-evidence/build.txt)
 
 Supporting pull requests and workflow results:
 
 - [Frontend Compilation Correction — PR #99](https://github.com/sahraali252/SSHAAM/pull/99)
 - [Static Analysis Integration — PR #100](https://github.com/sahraali252/SSHAAM/pull/100)
-- [Final Frontend CI Workflow](https://github.com/sahraali252/SSHAAM/actions/runs/46536289293)
-- [Backend CI Workflow](https://github.com/sahraali252/SSHAAM/actions/runs/46502848673)
+- [Static Analysis Maintenance — PR #101](https://github.com/sahraali252/SSHAAM/pull/101)
+- [Automated Testing and Quality Assurance — PR #102](https://github.com/sahraali252/SSHAAM/pull/102)
+- [Previous Frontend CI Workflow](https://github.com/sahraali252/SSHAAM/actions/runs/46536289293)
+- [Previous Backend CI Workflow](https://github.com/sahraali252/SSHAAM/actions/runs/46502848673)
+- [PR #102 CI Checks](https://github.com/sahraali252/SSHAAM/pull/102/checks)
 
 ## 4. Team Innovation and Original Features
 
@@ -380,8 +463,17 @@ compilation errors and additional code quality warnings.
 We synchronized the static analysis branch with the corrected
 main branch and verified the updated workflow.
 
+Through additional maintenance, we reduced the number of
+static analysis warnings from 16 to three.
+
 The final workflow completed successfully with zero static
-analysis errors and 16 documented warnings.
+analysis errors.
+
+We also addressed two reported high-severity dependency
+vulnerabilities and verified that all automated tests
+and the production build continued passing.
+
+The remaining warnings were documented for future maintenance.
 
 ### 5.4 AI Reliability and Privacy
 
@@ -431,7 +523,7 @@ or documentation responsibilities.
 | Amine Ait Yakoub | Full-stack feature development, Gemini API integration, AI resume feedback, AI job matching, job sharing, duplicate application prevention, AI mock interview practice, automated testing, and feature documentation. |
 | Aya Lakhoitri | GitHub project-board organization, user stories, task assignments, milestone management, repository organization, AI log structure, and formal reviews of PR #99 and PR #100. |
 | Melissa Luk | Meeting minutes, project documentation, repository organization, and project management support. |
-| Hiba Tyridini | Assigned responsibilities involving frontend quality assurance, automated testing, feature validation, and code review support. |
+| Hiba Tydrini | Backend and frontend quality assurance, development of 39 additional automated tests, backend coverage improvement from 80% to 93%, frontend coverage measurement at 68.55%, acceptance and regression testing, verification of 222 passing tests, dependency security maintenance, static analysis improvements, CI verification, testing documentation, individual contribution reporting, and PR #102. |
 | Sara Noori | Assigned responsibilities involving frontend quality assurance, continuous integration, testing, and code review support. |
 
 Individual contribution logs and PDF reports provide additional
@@ -469,9 +561,21 @@ maintenance, automated testing, static analysis integration,
 code reviews, repository organization, and technical
 documentation.
 
-The final integrated frontend workflow demonstrated successful
-automated testing and production building, with zero static
-analysis errors.
+The final testing results included 133 passing backend tests
+and 89 passing frontend tests, for a total of 222 successful
+automated tests.
+
+Backend coverage increased from 80% to 93%, while frontend
+statement coverage reached 68.55%.
+
+Static analysis warnings decreased from 16 to three,
+with zero remaining static analysis errors.
+
+The frontend dependency security audit reported zero
+vulnerabilities after the dependency updates.
+
+Both backend and frontend CI checks passed for PR #102,
+and the production build completed successfully.
 
 The Sprint 4 implementation demonstrates the application
 of software engineering principles, collaborative development,
