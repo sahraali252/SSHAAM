@@ -1,0 +1,177 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /Users/hibat/Documents/GitHub/SSHAAM/.venv312/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/hibat/Documents/GitHub/SSHAAM/backend
+plugins: cov-7.1.0, anyio-4.15.1
+collecting ... collected 133 items
+
+tests/test_ai_job_matching.py::test_job_matches_are_sorted_by_score_with_posting_details PASSED [  0%]
+tests/test_ai_job_matching.py::test_only_active_postings_are_scored PASSED [  1%]
+tests/test_ai_job_matching.py::test_at_most_15_most_recent_postings_in_one_call PASSED [  2%]
+tests/test_ai_job_matching.py::test_invented_and_duplicate_job_refs_are_dropped PASSED [  3%]
+tests/test_ai_job_matching.py::test_profile_is_sent_and_pii_is_redacted PASSED [  3%]
+tests/test_ai_job_matching.py::test_no_active_postings_returns_empty_list_with_message PASSED [  4%]
+tests/test_ai_job_matching.py::test_job_matches_require_authentication PASSED [  5%]
+tests/test_ai_job_matching.py::test_job_matches_are_for_job_seekers_only PASSED [  6%]
+tests/test_ai_job_matching.py::test_job_matches_without_resume_returns_400 PASSED [  6%]
+tests/test_ai_job_matching.py::test_scanned_resume_returns_400 PASSED    [  7%]
+tests/test_ai_job_matching.py::test_gemini_failure_returns_503 PASSED    [  8%]
+tests/test_ai_job_matching.py::test_invalid_ai_json_returns_503[not json] PASSED [  9%]
+tests/test_ai_job_matching.py::test_invalid_ai_json_returns_503[{"matches": [{"job_ref": "J1"}]}] PASSED [  9%]
+tests/test_ai_job_matching.py::test_invalid_ai_json_returns_503[[]] PASSED [ 10%]
+tests/test_ai_job_matching.py::test_ai_match_scores_are_clamped PASSED   [ 11%]
+tests/test_ai_mock_interview.py::test_returns_10_numbered_technical_or_role_specific_questions PASSED [ 12%]
+tests/test_ai_mock_interview.py::test_recruiter_posting_uses_database_details_not_the_request_body PASSED [ 12%]
+tests/test_ai_mock_interview.py::test_himalayas_job_uses_details_from_the_request_body PASSED [ 13%]
+tests/test_ai_mock_interview.py::test_himalayas_job_without_details_returns_400 PASSED [ 14%]
+tests/test_ai_mock_interview.py::test_works_without_a_resume PASSED      [ 15%]
+tests/test_ai_mock_interview.py::test_uses_the_redacted_resume_when_uploaded PASSED [ 15%]
+tests/test_ai_mock_interview.py::test_unreadable_resume_still_generates_questions PASSED [ 16%]
+tests/test_ai_mock_interview.py::test_prompt_forbids_behavioural_questions_and_invented_facts PASSED [ 17%]
+tests/test_ai_mock_interview.py::test_application_of_another_user_returns_404 PASSED [ 18%]
+tests/test_ai_mock_interview.py::test_requires_authentication PASSED     [ 18%]
+tests/test_ai_mock_interview.py::test_is_for_job_seekers_only PASSED     [ 19%]
+tests/test_ai_mock_interview.py::test_gemini_failure_returns_503 PASSED  [ 20%]
+tests/test_ai_mock_interview.py::test_invalid_ai_json_returns_503[not json] PASSED [ 21%]
+tests/test_ai_mock_interview.py::test_invalid_ai_json_returns_503[text1] PASSED [ 21%]
+tests/test_ai_mock_interview.py::test_fewer_than_10_questions_returns_503 PASSED [ 22%]
+tests/test_ai_mock_interview.py::test_more_than_10_questions_are_trimmed_to_10 PASSED [ 23%]
+tests/test_ai_mock_interview.py::test_question_types_are_normalized PASSED [ 24%]
+tests/test_ai_resume_feedback.py::test_resume_feedback_returns_structured_feedback PASSED [ 24%]
+tests/test_ai_resume_feedback.py::test_resume_feedback_prompt_is_redacted_and_follows_rules PASSED [ 25%]
+tests/test_ai_resume_feedback.py::test_resume_feedback_requires_authentication PASSED [ 26%]
+tests/test_ai_resume_feedback.py::test_resume_feedback_is_for_job_seekers_only PASSED [ 27%]
+tests/test_ai_resume_feedback.py::test_resume_feedback_without_resume_returns_400 PASSED [ 27%]
+tests/test_ai_resume_feedback.py::test_scanned_pdf_without_text_returns_400 PASSED [ 28%]
+tests/test_ai_resume_feedback.py::test_corrupt_pdf_returns_400 PASSED    [ 29%]
+tests/test_ai_resume_feedback.py::test_storage_failure_returns_503 PASSED [ 30%]
+tests/test_ai_resume_feedback.py::test_gemini_failure_returns_503[error0] PASSED [ 30%]
+tests/test_ai_resume_feedback.py::test_gemini_failure_returns_503[error1] PASSED [ 31%]
+tests/test_ai_resume_feedback.py::test_missing_gemini_key_returns_503 PASSED [ 32%]
+tests/test_ai_resume_feedback.py::test_invalid_ai_json_returns_503[not json at all] PASSED [ 33%]
+tests/test_ai_resume_feedback.py::test_invalid_ai_json_returns_503[{"overall_score": 50}] PASSED [ 33%]
+tests/test_ai_resume_feedback.py::test_invalid_ai_json_returns_503[] PASSED [ 34%]
+tests/test_ai_resume_feedback.py::test_invalid_ai_json_returns_503[None] PASSED [ 35%]
+tests/test_ai_resume_feedback.py::test_ask_gemini_parses_valid_json PASSED [ 36%]
+tests/test_ai_resume_feedback.py::test_redact_pii_removes_email_phone_and_urls PASSED [ 36%]
+tests/test_ai_resume_feedback.py::test_truncation_limits_text_sent_to_gemini PASSED [ 37%]
+tests/test_ai_resume_feedback.py::test_long_resume_is_truncated_in_prompt PASSED [ 38%]
+tests/test_application_history.py::test_us11_history_contains_only_own_applications_newest_first PASSED [ 39%]
+tests/test_application_history.py::test_history_is_empty_for_new_seeker PASSED [ 39%]
+tests/test_application_history.py::test_history_requires_authentication[auth0] PASSED [ 40%]
+tests/test_application_history.py::test_history_requires_authentication[auth1] PASSED [ 41%]
+tests/test_application_history.py::test_history_reflects_status_updates_without_changing_submission_date PASSED [ 42%]
+tests/test_duplicate_applications.py::test_second_application_to_the_same_job_returns_400 PASSED [ 42%]
+tests/test_duplicate_applications.py::test_link_variants_of_the_same_job_cannot_bypass_the_duplicate_check[https://himalayas.app/companies/acme/jobs/react-developer?utm_source=api] PASSED [ 43%]
+tests/test_duplicate_applications.py::test_link_variants_of_the_same_job_cannot_bypass_the_duplicate_check[https://himalayas.app/companies/acme/jobs/react-developer/] PASSED [ 44%]
+tests/test_duplicate_applications.py::test_link_variants_of_the_same_job_cannot_bypass_the_duplicate_check[  https://himalayas.app/companies/acme/jobs/react-developer  ] PASSED [ 45%]
+tests/test_duplicate_applications.py::test_link_variants_of_the_same_job_cannot_bypass_the_duplicate_check[https://himalayas.app/companies/acme/jobs/react-developer#apply] PASSED [ 45%]
+tests/test_duplicate_applications.py::test_application_stores_the_normalized_job_id PASSED [ 46%]
+tests/test_duplicate_applications.py::test_other_users_and_other_jobs_are_not_blocked PASSED [ 47%]
+tests/test_duplicate_applications.py::test_empty_job_id_is_rejected PASSED [ 48%]
+tests/test_duplicate_applications.py::test_normalize_job_id[0b1c-uuid-0b1c-uuid] PASSED [ 48%]
+tests/test_duplicate_applications.py::test_normalize_job_id[  0b1c-uuid -0b1c-uuid] PASSED [ 49%]
+tests/test_duplicate_applications.py::test_normalize_job_id[https://himalayas.app/companies/acme/jobs/react-developer?utm_source=api-https://himalayas.app/companies/acme/jobs/react-developer] PASSED [ 50%]
+tests/test_duplicate_applications.py::test_normalize_job_id[https://himalayas.app.evil.example/jobs/1?x=1-https://himalayas.app.evil.example/jobs/1?x=1] PASSED [ 51%]
+tests/test_jobs.py::test_get_all_jobs PASSED                             [ 51%]
+tests/test_jobs.py::test_keyword_search PASSED                           [ 52%]
+tests/test_jobs.py::test_location_filter PASSED                          [ 53%]
+tests/test_jobs.py::test_location_case_insensitive PASSED                [ 54%]
+tests/test_jobs.py::test_category_filter PASSED                          [ 54%]
+tests/test_jobs.py::test_keyword_and_category PASSED                     [ 55%]
+tests/test_jobs.py::test_combined_filters PASSED                         [ 56%]
+tests/test_jobs.py::test_no_matching_jobs PASSED                         [ 57%]
+tests/test_jobs.py::test_external_api_failure PASSED                     [ 57%]
+tests/test_notification_acceptance.py::test_us_new_application_notifies_only_posting_recruiter PASSED [ 58%]
+tests/test_notification_acceptance.py::test_us_recruiter_status_change_notifies_candidate PASSED [ 59%]
+tests/test_notification_acceptance.py::test_us_interview_invitation_and_duplicate_retry PASSED [ 60%]
+tests/test_notification_acceptance.py::test_us_deadline_reminders_for_eligible_seekers PASSED [ 60%]
+tests/test_notification_acceptance.py::test_us_read_status_count_and_user_isolation PASSED [ 61%]
+tests/test_notification_acceptance.py::test_authentication_required[get-/notifications/] PASSED [ 62%]
+tests/test_notification_acceptance.py::test_authentication_required[get-/notifications/unread-count] PASSED [ 63%]
+tests/test_notification_acceptance.py::test_authentication_required[patch-/notifications/1/read] PASSED [ 63%]
+tests/test_notification_acceptance.py::test_authentication_required[get-/recruiter/applications/] PASSED [ 64%]
+tests/test_notification_acceptance.py::test_authentication_required[patch-/recruiter/applications/1/status] PASSED [ 65%]
+tests/test_notification_acceptance.py::test_authentication_required[post-/recruiter/applications/1/interview] PASSED [ 66%]
+tests/test_notification_acceptance.py::test_recruiter_workflow_authorization PASSED [ 66%]
+tests/test_notification_acceptance.py::test_existing_endpoints_remain_compatible PASSED [ 67%]
+tests/test_notification_acceptance.py::test_list_pagination_is_bounded_and_stable PASSED [ 68%]
+tests/test_notification_acceptance.py::test_registration_login_and_notification_auth PASSED [ 69%]
+tests/test_notification_acceptance.py::test_candidate_cannot_create_recruiter_invitation PASSED [ 69%]
+tests/test_notification_acceptance.py::test_posting_deadline_create_edit_clear_and_offset PASSED [ 70%]
+tests/test_notification_acceptance.py::test_recruiter_can_invite_after_candidate_tracks_interview PASSED [ 71%]
+tests/test_notification_units.py::test_notification_defaults_and_persistence PASSED [ 72%]
+tests/test_notification_units.py::test_status_and_interview_notifications_only_on_change PASSED [ 72%]
+tests/test_notification_units.py::test_new_application_recipient_and_external_job PASSED [ 73%]
+tests/test_notification_units.py::test_deadline_window[1-True-2] PASSED  [ 74%]
+tests/test_notification_units.py::test_deadline_window[24-True-2] PASSED [ 75%]
+tests/test_notification_units.py::test_deadline_window[25-True-0] PASSED [ 75%]
+tests/test_notification_units.py::test_deadline_window[0-True-0] PASSED  [ 76%]
+tests/test_notification_units.py::test_deadline_window[-1-True-0] PASSED [ 77%]
+tests/test_notification_units.py::test_deadline_window[1-False-0] PASSED [ 78%]
+tests/test_notification_units.py::test_deadline_excludes_applicants_and_survives_new_session PASSED [ 78%]
+tests/test_notification_units.py::test_unique_deadline_key_is_enforced_by_database PASSED [ 79%]
+tests/test_notification_units.py::test_workflow_rollback_keeps_notification_atomic PASSED [ 80%]
+tests/test_notification_units.py::test_migrate_populated_legacy_sqlite_twice PASSED [ 81%]
+tests/test_notification_units.py::test_deadline_timezone_normalized PASSED [ 81%]
+tests/test_profiles.py::test_create_profile PASSED                       [ 82%]
+tests/test_profiles.py::test_get_profile PASSED                          [ 83%]
+tests/test_profiles.py::test_update_profile PASSED                       [ 84%]
+tests/test_profiles.py::test_default_profile_fields PASSED               [ 84%]
+tests/test_profiles.py::test_missing_profile PASSED                      [ 85%]
+tests/test_profiles.py::test_nonexistent_user PASSED                     [ 86%]
+tests/test_profiles.py::test_profiles_stored_separately PASSED           [ 87%]
+tests/test_reminder_cli.py::test_reminder_cli_execution PASSED           [ 87%]
+tests/test_reminder_cli.py::test_reminder_cli_no_reminders PASSED        [ 88%]
+tests/test_reminder_worker.py::test_lifespan_worker_creates_reminders_without_api_trigger PASSED [ 89%]
+tests/test_reminder_worker.py::test_worker_recovers_after_failed_pass PASSED [ 90%]
+tests/test_resumes.py::test_upload_resume PASSED                         [ 90%]
+tests/test_resumes.py::test_get_resume PASSED                            [ 91%]
+tests/test_resumes.py::test_replace_resume PASSED                        [ 92%]
+tests/test_resumes.py::test_view_resume PASSED                           [ 93%]
+tests/test_resumes.py::test_delete_resume PASSED                         [ 93%]
+tests/test_resumes.py::test_reject_non_pdf PASSED                        [ 94%]
+tests/test_resumes.py::test_reject_oversized_pdf PASSED                  [ 95%]
+tests/test_resumes.py::test_missing_resume PASSED                        [ 96%]
+tests/test_resumes.py::test_unknown_user PASSED                          [ 96%]
+tests/test_resumes.py::test_upload_failure PASSED                        [ 97%]
+tests/test_resumes.py::test_signed_url_failure PASSED                    [ 98%]
+tests/test_resumes.py::test_delete_failure PASSED                        [ 99%]
+tests/test_resumes.py::test_replace_cleanup_failure PASSED               [100%]
+
+=============================== warnings summary ===============================
+../.venv312/lib/python3.12/site-packages/passlib/utils/__init__.py:854
+  /Users/hibat/Documents/GitHub/SSHAAM/.venv312/lib/python3.12/site-packages/passlib/utils/__init__.py:854: DeprecationWarning: 'crypt' is deprecated and slated for removal in Python 3.13
+    from crypt import crypt as _crypt
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+______________ coverage: platform darwin, python 3.12.16-final-0 _______________
+
+Name                                           Stmts   Miss  Cover   Missing
+----------------------------------------------------------------------------
+app/__init__.py                                    0      0   100%
+app/database.py                                   14      4    71%   26-30
+app/main.py                                       44      0   100%
+app/migrations.py                                 10      0   100%
+app/models.py                                     67      0   100%
+app/reminders.py                                  11      1    91%   16
+app/routers/__init__.py                            0      0   100%
+app/routers/ai_router.py                          72      0   100%
+app/routers/application_router.py                 50      9    82%   26, 55-68, 102, 122
+app/routers/auth_router.py                        27      2    93%   23, 56
+app/routers/jobs_router.py                        42      0   100%
+app/routers/notification_router.py                28      0   100%
+app/routers/profile_router.py                     26      0   100%
+app/routers/public_job_postings_router.py          9      0   100%
+app/routers/recruiter_applications_router.py      64     26    59%   33-48, 98-185
+app/routers/recruiter_postings_router.py          57     17    70%   45, 86-105, 117-119, 167-180
+app/routers/resume_router.py                      88      1    99%   38
+app/schemas.py                                   178      4    98%   42, 44, 60, 250
+app/security.py                                   30      3    90%   24, 40, 58
+app/services/__init__.py                           0      0   100%
+app/services/ai_service.py                       123      3    98%   160, 183, 301
+app/services/notifications.py                     47      3    94%   62, 82-83
+----------------------------------------------------------------------------
+TOTAL                                            987     73    93%
+======================== 133 passed, 1 warning in 3.55s ========================
