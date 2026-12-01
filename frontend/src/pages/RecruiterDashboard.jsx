@@ -1,7 +1,7 @@
 import { deadlineInputValue, parseApiDate } from "../utils/dates";
 import NotificationCenter from "../components/NotificationCenter";
 import ShareJobButton from "../components/ShareJobButton";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./RecruiterDashboard.css";
 
@@ -31,21 +31,7 @@ function RecruiterDashboard() {
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
 
-  useEffect(() => {
-    if (!token) {
-      navigate("/login");
-      return;
-    }
-
-    if (userRole !== "recruiter") {
-      navigate("/dashboard");
-      return;
-    }
-
-    loadPostings();
-  }, [navigate, token, userRole]);
-
-  const loadPostings = async () => {
+  const loadPostings = useCallback(async () => {
     setLoading(true);
 
     try {
@@ -70,7 +56,21 @@ function RecruiterDashboard() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [token]);
+
+  useEffect(() => {
+    if (!token) {
+      navigate("/login");
+      return;
+    }
+
+    if (userRole !== "recruiter") {
+      navigate("/dashboard");
+      return;
+    }
+
+    loadPostings();
+  }, [navigate, token, userRole, loadPostings]);
 
   const openCreateForm = () => {
     setEditingPosting(null);
@@ -238,9 +238,9 @@ function RecruiterDashboard() {
             Create Posting
           </button>
 
-        <button onClick={() => navigate("/recruiter/applications")}>
-          Applications
-        </button>
+          <button onClick={() => navigate("/recruiter/applications")}>
+            Applications
+          </button>
         </nav>
 
         <div className="recruiter-header-actions">
@@ -341,7 +341,12 @@ function RecruiterDashboard() {
 
             <label>
               Application deadline (optional, your local time)
-              <input type="datetime-local" name="deadline" value={formData.deadline} onChange={handleInputChange} />
+              <input
+                type="datetime-local"
+                name="deadline"
+                value={formData.deadline}
+                onChange={handleInputChange}
+              />
             </label>
 
             <label>
@@ -447,7 +452,12 @@ function RecruiterDashboard() {
                   <strong>Type:</strong> {posting.employment_type}
                 </p>
 
-                {posting.deadline && <p><strong>Deadline:</strong> {parseApiDate(posting.deadline)?.toLocaleString()}</p>}
+                {posting.deadline && (
+                  <p>
+                    <strong>Deadline:</strong>{" "}
+                    {parseApiDate(posting.deadline)?.toLocaleString()}
+                  </p>
+                )}
 
                 <p className="posting-description">
                   {posting.description}
