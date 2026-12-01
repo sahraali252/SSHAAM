@@ -1,0 +1,81 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.0 [39m[90m/Users/hibat/Documents/GitHub/SSHAAM/frontend[39m
+      [2mCoverage enabled with [22m[33mv8[39m
+
+ [32m✓[39m src/pages/ApplicationTracking.test.jsx [2m([22m[2m8 tests[22m[2m)[22m[33m 356[2mms[22m[39m
+ [32m✓[39m src/components/AiJobMatches.test.jsx [2m([22m[2m6 tests[22m[2m)[22m[33m 398[2mms[22m[39m
+ [32m✓[39m src/pages/JobSearch.test.jsx [2m([22m[2m8 tests[22m[2m)[22m[33m 414[2mms[22m[39m
+ [32m✓[39m src/pages/ShareJobPosting.test.jsx [2m([22m[2m7 tests[22m[2m)[22m[33m 514[2mms[22m[39m
+ [32m✓[39m src/components/MockInterview.test.jsx [2m([22m[2m6 tests[22m[2m)[22m[33m 595[2mms[22m[39m
+ [32m✓[39m src/pages/RecruiterDashboard.test.jsx [2m([22m[2m1 test[22m[2m)[22m[33m 594[2mms[22m[39m
+   [33m[2m✓[22m[39m preserves a posting deadline when editing its title and can clear the deadline[33m 593[2mms[22m[39m
+ [32m✓[39m src/pages/DuplicateApplication.test.jsx [2m([22m[2m9 tests[22m[2m)[22m[33m 689[2mms[22m[39m
+ [32m✓[39m src/pages/JobSeekerNavigation.test.jsx [2m([22m[2m11 tests[22m[2m)[22m[33m 620[2mms[22m[39m
+ [32m✓[39m src/utils/applicationAnalytics.test.js [2m([22m[2m4 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m src/utils/shareJob.test.js [2m([22m[2m4 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m src/utils/dates.test.js [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m src/pages/ResumeUpload.test.jsx [2m([22m[2m5 tests[22m[2m)[22m[32m 190[2mms[22m[39m
+ [32m✓[39m src/components/NotificationCenter.test.jsx [2m([22m[2m11 tests[22m[2m)[22m[33m 1099[2mms[22m[39m
+   [32m✓[39m notification inbox [2m(11)[22m
+     [33m[2m✓[22m[39m loads real API paths with the session token and updates read status/count[33m 385[2mms[22m[39m
+ [32m✓[39m src/components/ShareJobButton.test.jsx [2m([22m[2m7 tests[22m[2m)[22m[32m 157[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m14 passed[39m[22m[90m (14)[39m
+[2m      Tests [22m [1m[32m89 passed[39m[22m[90m (89)[39m
+[2m   Start at [22m 16:06:23
+[2m   Duration [22m 2.12s[2m (environment 48%, tests 37%, setup 8%, worker 3%, import 2%, transform 2%)[22m
+
+[2mEnvironment [22m [33mjsdom was created 14 times[39m[2m · 7.25s total, 48% of tracked time[22m
+[2m            [22m [2mcreate it once per worker with [22m[33mpool: 'vmThreads'[39m[2m (keeps per-file isolation) or [22m[33misolate: false[39m[2m (shares it across files)[22m
+[2m            [22m [2mlearn more: https://vitest.dev/guide/improving-performance#test-environments[22m
+
+[34m % [39m[2mCoverage report from [22m[33mv8[39m
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   68.55 |    64.94 |   73.39 |   68.47 |                   
+ src               |     100 |      100 |     100 |     100 |                   
+  App.jsx          |     100 |      100 |     100 |     100 |                   
+ src/components    |   93.25 |    83.72 |   92.75 |   95.83 |                   
+  AiJobMatches.css |       0 |        0 |       0 |       0 |                   
+  AiJobMatches.jsx |     100 |     92.3 |     100 |     100 | 32,50-51          
+  ...dyApplied.css |       0 |        0 |       0 |       0 |                   
+  ...dyApplied.jsx |     100 |       50 |     100 |     100 | 7                 
+  ...kerLayout.jsx |     100 |      100 |     100 |     100 |                   
+  ...Interview.css |       0 |        0 |       0 |       0 |                   
+  ...Interview.jsx |   97.36 |    77.41 |     100 |     100 | 21-29,57,91,109   
+  ...ionCenter.css |       0 |        0 |       0 |       0 |                   
+  ...ionCenter.jsx |   90.47 |    86.23 |   86.95 |   96.51 | 30,157,168        
+  ...rtunities.css |       0 |        0 |       0 |       0 |                   
+  ...rtunities.jsx |   85.71 |       50 |     100 |   85.71 | 30,37,72,80       
+  ...JobButton.css |       0 |        0 |       0 |       0 |                   
+  ...JobButton.jsx |   95.12 |    91.66 |   84.61 |   94.28 | 76-84             
+ src/hooks         |     100 |    83.33 |    87.5 |     100 |                   
+  ...ppliedJobs.js |     100 |    83.33 |    87.5 |     100 | 23                
+ src/pages         |   54.44 |    53.84 |   57.85 |   54.73 |                   
+  Application.css  |       0 |        0 |       0 |       0 |                   
+  ...nTracking.jsx |   89.83 |    81.81 |     100 |   91.22 | ...07,113,119,130 
+  Auth.css         |       0 |        0 |       0 |       0 |                   
+  Dashboard.jsx    |     100 |      100 |     100 |     100 |                   
+  ...plication.jsx |      75 |       70 |     100 |   78.66 | ...47-148,201-219 
+  JobSearch.css    |       0 |        0 |       0 |       0 |                   
+  JobSearch.jsx    |   97.97 |    85.57 |     100 |   97.89 | 214,218           
+  Login.jsx        |   83.87 |       55 |     100 |   83.87 | 26-27,75-80       
+  Profile.css      |       0 |        0 |       0 |       0 |                   
+  Profile.jsx      |    2.22 |        0 |       0 |    2.27 | 15-124            
+  ...lications.css |       0 |        0 |       0 |       0 |                   
+  ...lications.jsx |    2.04 |        0 |       0 |    2.08 | 16-426            
+  ...Dashboard.css |       0 |        0 |       0 |       0 |                   
+  ...Dashboard.jsx |   67.02 |    54.28 |      60 |   66.66 | ...15,241-403,476 
+  Register.jsx     |       0 |        0 |       0 |       0 | 6-107             
+  ResumeUpload.css |       0 |        0 |       0 |       0 |                   
+  ResumeUpload.jsx |   46.42 |    60.29 |   61.11 |   46.78 | ...43,252,261-357 
+ src/services      |   91.66 |    81.81 |      90 |   96.96 |                   
+  ai.js            |   85.71 |       75 |      80 |   94.44 | 26                
+  notifications.js |     100 |     92.3 |     100 |     100 | 38                
+ src/utils         |     100 |    93.75 |     100 |     100 |                   
+  ...nAnalytics.js |     100 |       90 |     100 |     100 | 8                 
+  applications.js  |     100 |    83.33 |     100 |     100 | 10                
+  dates.js         |     100 |      100 |     100 |     100 |                   
+  shareJob.js      |     100 |      100 |     100 |     100 |                   
+-------------------|---------|----------|---------|---------|-------------------
