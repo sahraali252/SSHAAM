@@ -8,15 +8,30 @@ function JobApplication() {
   // Get the selected job from Job Search
   const location = useLocation();
   const job = location.state?.job;
+
   // Same id format as every Apply entry point and the backend duplicate check
   const jobId = job?.id ? normalizeJobId(job.id) : "";
+  const token = localStorage.getItem("access_token");
 
+  return (
+    <JobApplicationForm
+      key={`${location.key}:${jobId}`}
+      job={job}
+      jobId={jobId}
+      token={token}
+    />
+  );
+}
+
+function JobApplicationForm({ job, jobId, token }) {
   // Application states
   const [applicationStatus, setApplicationStatus] = useState("");
   const [message, setMessage] = useState("");
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isChecking, setIsChecking] = useState(true);
+  const [isChecking, setIsChecking] = useState(
+    Boolean(jobId && token)
+  );
 
   // Save job details for display in Application Tracking
   const saveJobDetails = () => {
@@ -36,6 +51,7 @@ function JobApplication() {
         title: job.title,
         company: job.company,
         location: job.location,
+
         // Used by the AI mock interview for external jobs (US-18)
         description: (job.description || "").slice(0, 4000),
       };
@@ -51,26 +67,11 @@ function JobApplication() {
 
   // Check if the user has already applied for this job
   useEffect(() => {
-    if (!jobId) {
-      setIsChecking(false);
-      return;
-    }
-
-    const token = localStorage.getItem("access_token");
-
-    if (!token) {
-      setIsChecking(false);
-      return;
-    }
+    if (!jobId || !token) return;
 
     const controller = new AbortController();
 
     const checkExistingApplication = async () => {
-      setIsChecking(true);
-      setIsSubmitted(false);
-      setApplicationStatus("");
-      setMessage("");
-
       try {
         const response = await fetch(
           "http://127.0.0.1:8000/applications/my-applications",
@@ -82,6 +83,8 @@ function JobApplication() {
           }
         );
 
+        if (controller.signal.aborted) return;
+
         if (!response.ok) {
           if (response.status === 401) {
             setMessage(
@@ -92,10 +95,13 @@ function JobApplication() {
               "Unable to check existing applications. Please try again."
             );
           }
+
           return;
         }
 
         const applications = await response.json();
+
+        if (controller.signal.aborted) return;
 
         const existing = applications.find(
           (application) =>
@@ -107,8 +113,12 @@ function JobApplication() {
           setApplicationStatus(existing.status);
         }
       } catch (error) {
-        if (error.name !== "AbortError") {
-          console.error("Unable to check applications:", error);
+        if (!controller.signal.aborted) {
+          console.error(
+            "Unable to check applications:",
+            error
+          );
+
           setMessage(
             "Unable to check existing applications. Please try again."
           );
@@ -123,7 +133,7 @@ function JobApplication() {
     checkExistingApplication();
 
     return () => controller.abort();
-  }, [jobId]);
+  }, [jobId, token]);
 
   // Submit application to the backend
   const handleApply = async () => {
@@ -131,9 +141,9 @@ function JobApplication() {
       return;
     }
 
-    const token = localStorage.getItem("access_token");
+    const currentToken = localStorage.getItem("access_token");
 
-    if (!token) {
+    if (!currentToken) {
       setMessage("Please log in before applying for a job.");
       return;
     }
@@ -148,7 +158,7 @@ function JobApplication() {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
+            Authorization: `Bearer ${currentToken}`,
           },
           body: JSON.stringify({
             job_id: jobId,
@@ -171,7 +181,7 @@ function JobApplication() {
         // Display confirmation message
         setMessage("Application submitted successfully!");
       } else {
-        // Handle duplicate applications (409: two submissions at the same moment)
+        // Handle duplicate applications
         if (
           response.status === 409 ||
           (response.status === 400 &&
@@ -180,7 +190,10 @@ function JobApplication() {
           saveJobDetails();
 
           setIsSubmitted(true);
-          setApplicationStatus((current) => current || "Applied");
+          setApplicationStatus(
+            (current) => current || "Applied"
+          );
+
           setMessage("You already applied to this job.");
           return;
         }
@@ -198,7 +211,10 @@ function JobApplication() {
         }
       }
     } catch (error) {
-      console.error("Application submission error:", error);
+      console.error(
+        "Application submission error:",
+        error
+      );
 
       setMessage(
         "Unable to connect to the server. Please try again."
@@ -263,8 +279,8 @@ function JobApplication() {
                 {isChecking
                   ? "Checking..."
                   : isSubmitting
-                  ? "Submitting..."
-                  : "Apply Now"}
+                    ? "Submitting..."
+                    : "Apply Now"}
               </button>
             )}
 
