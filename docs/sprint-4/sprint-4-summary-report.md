@@ -329,8 +329,12 @@ assurance activities.
 Both CI checks passed, and the pull request was successfully
 merged into main on December 1, 2026.
 
-A teammate review was requested from Sahra Ali. Formal
-review approval has not yet been confirmed.
+A teammate review was requested from Sahra Ali for PR #102.
+Formal approval of PR #102 was not confirmed.
+
+Sara Noori reviewed PR #103 and provided feedback on the
+testing documentation. PR #103 was merged into main on
+December 1, 2026.
 
 ### 3.5 Repository Organization
 
@@ -370,6 +374,7 @@ Supporting pull requests and workflow results:
 - [Static Analysis Integration — PR #100](https://github.com/sahraali252/SSHAAM/pull/100)
 - [Static Analysis Maintenance — PR #101](https://github.com/sahraali252/SSHAAM/pull/101)
 - [Automated Testing and Quality Assurance — PR #102](https://github.com/sahraali252/SSHAAM/pull/102)
+- [Final Testing Documentation — PR #103](https://github.com/sahraali252/SSHAAM/pull/103)
 - [Previous Frontend CI Workflow](https://github.com/sahraali252/SSHAAM/actions/runs/46536289293)
 - [Previous Backend CI Workflow](https://github.com/sahraali252/SSHAAM/actions/runs/46502848673)
 - [PR #102 CI Checks](https://github.com/sahraali252/SSHAAM/pull/102/checks)
@@ -523,7 +528,7 @@ or documentation responsibilities.
 | Amine Ait Yakoub | Full-stack feature development, Gemini API integration, AI resume feedback, AI job matching, job sharing, duplicate application prevention, AI mock interview practice, automated testing, and feature documentation. |
 | Aya Lakhoitri | GitHub project-board organization, user stories, task assignments, milestone management, repository organization, AI log structure, and formal reviews of PR #99 and PR #100. |
 | Melissa Luk | Meeting minutes, project documentation, repository organization, and project management support. |
-| Hiba Tydrini | Backend and frontend quality assurance, development of 39 additional automated tests, backend coverage improvement from 80% to 93%, frontend coverage measurement at 68.55%, acceptance and regression testing, verification of 222 passing tests, dependency security maintenance, static analysis improvements, CI verification, testing documentation, individual contribution reporting, and PR #102. |
+| Hiba Tydrini | Backend and frontend quality assurance, development of 39 additional automated tests, backend coverage improvement from 80% to 93%, frontend coverage measurement at 68.55%, acceptance and regression testing, verification of 222 passing tests, dependency security maintenance, static analysis improvements, CI verification, testing documentation, individual contribution reporting, PR #102 and PR #103. |
 | Sara Noori | Assigned responsibilities involving frontend quality assurance, continuous integration, testing, and code review support. |
 
 Individual contribution logs and PDF reports provide additional
