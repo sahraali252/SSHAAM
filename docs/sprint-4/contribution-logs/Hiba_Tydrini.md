@@ -1,193 +1,225 @@
-# Sprint 4 Individual Contribution Log — Hiba Tydrini
+# Sprint 4 – Individual Contribution Log
 
+**Student:** Hiba Tydrini  
+**Student ID:** 40348854  
 **Project:** CareerConnect  
 **Course:** SOEN 341 – Software Process  
-**Sprint:** 4  
-**Student:** Hiba Tydrini  
-**Student ID:** 40348854
+**Team:** SSHAAM  
+**Sprint:** 4
 
-## 1. Responsibilities
+## 1. Assigned Responsibilities
 
-During Sprint 4, my main responsibilities included:
+During Sprint 4, my main responsibilities were automated testing, quality assurance, acceptance testing, regression testing and software maintenance.
+
+My assigned tasks included:
 
 - Reviewing existing backend and frontend tests.
-- Improving automated test coverage.
-- Performing acceptance and regression testing.
+- Identifying areas with insufficient test coverage.
+- Developing additional automated tests.
+- Verifying Sprint 4 feature functionality.
 - Reviewing static analysis results.
-- Identifying and fixing dependency security issues.
-- Documenting testing results and supporting evidence.
 - Verifying continuous integration results.
+- Documenting testing scenarios and results.
+- Preparing individual contribution and AI usage documentation.
 
-## 2. Detailed Contribution Log
+## 2. Backend Testing Contributions
 
-| Date | Activity | Outcome | Evidence |
-|---|---|---|---|
-| December 1, 2026 | Reviewed existing backend tests | Identified modules with low test coverage | Initial coverage report |
-| December 1, 2026 | Added job search backend tests | Added 9 tests | [Commit bd279fe](https://github.com/sahraali252/SSHAAM/commit/bd279fe) |
-| December 1, 2026 | Added professional profile tests | Added 7 tests | [Commit bd279fe](https://github.com/sahraali252/SSHAAM/commit/bd279fe) |
-| December 1, 2026 | Added resume management tests | Added 13 tests | [Commit bd279fe](https://github.com/sahraali252/SSHAAM/commit/bd279fe) |
-| December 1, 2026 | Added reminder command tests | Added 2 tests | [Commit bd279fe](https://github.com/sahraali252/SSHAAM/commit/bd279fe) |
-| December 1, 2026 | Measured backend coverage | Increased coverage from 80% to 93% | Backend testing evidence |
-| December 1, 2026 | Updated frontend dependencies | Resolved 2 reported high-severity vulnerabilities | [Commit 09e9046](https://github.com/sahraali252/SSHAAM/commit/09e9046) |
-| December 1, 2026 | Fixed a static analysis warning | Reduced warnings from 4 to 3 | [Commit 09e9046](https://github.com/sahraali252/SSHAAM/commit/09e9046) |
-| December 1, 2026 | Added frontend job search tests | Added 8 tests | [Commit 38b31ea](https://github.com/sahraali252/SSHAAM/commit/38b31ea) |
-| December 1, 2026 | Ran complete regression testing | All 222 automated tests passed | Testing evidence |
-| December 1, 2026 | Prepared testing documentation | Documented test cases, results and limitations | Acceptance and Regression Testing Report |
+I reviewed the existing backend tests and measured the initial code coverage using Pytest-cov.
 
-## 3. Backend Testing Contributions
+The initial backend coverage was 80%. I identified several modules that needed additional testing and created four new test files.
 
-I started by running the existing backend tests and checking the code coverage. Some modules had significantly lower coverage than others, so I focused on adding tests for those areas.
+| Test file | Tests added |
+|---|---:|
+| test_jobs.py | 9 |
+| test_profiles.py | 7 |
+| test_resumes.py | 13 |
+| test_reminder_cli.py | 2 |
+| **Total** | **31** |
 
-### 3.1 Job Search
+The additional tests covered job search filters, professional profile management, resume management, deadline reminders and external service failures.
 
-File: `backend/tests/test_jobs.py`
+### Backend Coverage Results
 
-I added 9 tests covering:
+| Module | Before | After |
+|---|---:|---:|
+| Job search router | 14% | 100% |
+| Professional profile router | 38% | 100% |
+| Resume router | 27% | 99% |
+| Reminder command | 0% | 91% |
+| Overall backend coverage | 80% | 93% |
 
-- Retrieving available job listings.
-- Keyword, location and category filtering.
+All 133 backend tests passed after the additional tests were implemented.
+
+**Evidence:** [Backend Testing Commit](https://github.com/sahraali252/SSHAAM/commit/bd279fe)
+
+## 3. Frontend Testing Contributions
+
+I reviewed the existing frontend tests and created `JobSearch.test.jsx` to improve testing of the job search functionality.
+
+I added eight automated tests covering:
+
+- Loading external and recruiter job postings.
+- Searching by keyword.
+- Filtering by location.
+- Filtering by category.
 - Combining multiple search filters.
-- Case-insensitive location matching.
-- Empty search results.
-- External API failure handling.
-
-Coverage increased from 14% to 100%.
-
-### 3.2 Professional Profile Management
-
-File: `backend/tests/test_profiles.py`
-
-I added 7 tests covering:
-
-- Creating and retrieving professional profiles.
-- Updating existing profiles.
-- Default profile values.
-- Missing profiles and nonexistent users.
-- Maintaining separate profile records for different users.
-
-Coverage increased from 38% to 100%.
-
-### 3.3 Resume Management
-
-File: `backend/tests/test_resumes.py`
-
-I added 13 tests covering:
-
-- Uploading, retrieving and replacing resumes.
-- Generating signed resume links.
-- Deleting resumes.
-- Rejecting invalid file types.
-- Rejecting files larger than 5 MB.
-- Handling missing resumes and storage service failures.
-
-Coverage increased from 27% to 99%.
-
-### 3.4 Deadline Reminder Command
-
-File: `backend/tests/test_reminder_cli.py`
-
-I added 2 tests to verify that the reminder command executes correctly and displays the number of generated reminders.
-
-Coverage increased from 0% to 91%.
-
-## 4. Frontend Testing Contributions
-
-File: `frontend/src/pages/JobSearch.test.jsx`
-
-After reviewing the existing frontend tests, I added 8 tests specifically for the job search page.
-
-The tests cover:
-
-- Displaying external and recruiter-created job postings.
-- Keyword filtering.
-- Location filtering.
-- Employment category filtering.
-- Sending the correct search parameters to the backend.
-- Displaying a message when no jobs are found.
+- Handling empty search results.
 - Handling external job listing failures.
-- Handling direct job posting failures.
+- Handling recruiter job posting failures.
 
-The frontend test suite increased from 81 to 89 tests.
+The frontend test suite increased from 81 to 89 tests across 14 test files.
 
-## 5. Software Quality and Maintenance
+### Frontend Coverage Results
 
-I reviewed the static analysis results and identified an unused exception variable in JobSearch.jsx. Removing this variable reduced the number of warnings from 4 to 3.
+| Metric | Coverage |
+|---|---:|
+| Statements | 68.55% |
+| Branches | 64.94% |
+| Functions | 73.39% |
+| Lines | 68.47% |
+| JobSearch.jsx statement coverage | 97.97% |
 
-I also ran npm audit, which initially reported two high-severity vulnerabilities. I updated the affected dependencies and verified that the audit no longer reported any vulnerabilities.
+All 89 frontend tests passed.
 
-After these changes, I reran the frontend tests and production build to check that the maintenance changes did not break existing functionality.
+Frontend coverage was measured locally using Vitest and the V8 coverage provider. An initial frontend coverage percentage was not recorded.
 
-## 6. Acceptance and Regression Testing
+**Evidence:** [Frontend Testing Commit](https://github.com/sahraali252/SSHAAM/commit/38b31ea)
 
-I ran the complete backend and frontend test suites, including the existing tests for the new Sprint 4 features:
+## 4. Acceptance and Regression Testing
+
+I ran the complete backend and frontend test suites to verify that the existing functionality and Sprint 4 features continued working after the additional tests and maintenance changes.
+
+The tested functionality included:
 
 - AI Resume Feedback.
 - AI Job Matching and Scoring.
 - AI Mock Interview Practice.
 - Share Job Posting.
 - Duplicate Application Prevention.
+- Notifications and Reminders.
+- Job Search.
+- Professional Profile Management.
+- Resume Management.
+- Application Tracking.
 
-I also verified that the automated tests for features from previous sprints continued to pass.
+I documented representative test scenarios, expected results, actual results and pass or fail statuses in the acceptance and regression testing report.
+
+The AI-related automated tests used mocked external services where necessary. Manual testing of the integrated AI features was previously completed and reported by other team members.
 
 ### Final Testing Results
 
-| Quality metric | Before | After |
+| Metric | Before | After |
 |---|---:|---:|
 | Backend tests | 102 | 133 |
 | Frontend tests | 81 | 89 |
 | Total automated tests | 183 | 222 |
 | Backend coverage | 80% | 93% |
+| Frontend statement coverage | Not measured | 68.55% |
+| Failed tests | 0 | 0 |
+
+I added a total of 39 automated tests during Sprint 4.
+
+All 222 automated tests passed during the final local regression testing session.
+
+## 5. Software Quality and Maintenance
+
+I reviewed the frontend static analysis results and identified an unused exception variable in `JobSearch.jsx`.
+
+I removed the unused variable, reducing the remaining static analysis warnings from four to three.
+
+I also ran a dependency security audit and identified two reported high-severity vulnerabilities. I updated the affected frontend dependencies and verified the changes by running the tests, static analysis and production build again.
+
+| Quality metric | Before | After |
+|---|---:|---:|
 | Static analysis warnings | 4 | 3 |
 | Static analysis errors | 0 | 0 |
 | Reported npm vulnerabilities | 2 | 0 |
 | Production build | Passed | Passed |
 
-All 39 additional tests passed, along with the existing automated tests.
+Three React state-in-effect warnings remain. I avoided making larger changes to these components near the end of the sprint to reduce the risk of introducing regressions.
 
-## 7. Collaboration and Version Control
+**Evidence:** [Maintenance Commit](https://github.com/sahraali252/SSHAAM/commit/09e9046)
 
-I organized my Sprint 4 work in a separate branch named `hiba/sprint4-testing` to avoid modifying the main branch directly.
+## 6. Continuous Integration and Collaboration
 
-I separated my contributions into commits for backend testing, frontend maintenance and frontend testing. This makes it easier for my teammates to review the changes before merging.
+I organized my Sprint 4 contributions using a separate GitHub branch:
 
-The branch is available for teammate review and integration.
+`hiba/sprint4-testing`
 
-## 8. Repository Evidence
+I committed and pushed the backend tests, frontend tests, maintenance changes and testing documentation.
+
+I created Pull Request #102 to integrate my contributions into the main branch.
+
+Both backend and frontend GitHub Actions checks passed for the tested pull request revision.
+
+The frontend workflow also successfully completed static analysis and the production build.
+
+I requested a code review from Sahra Ali before merging my changes.
+
+| Activity | Status |
+|---|---|
+| Local backend testing | Completed |
+| Local frontend testing | Completed |
+| Backend coverage verification | Completed |
+| Frontend coverage verification | Completed |
+| Backend CI checks | Passed |
+| Frontend CI checks | Passed |
+| Pull request creation | Completed |
+| Teammate review request | Completed |
+| Teammate approval | Pending |
+| Final merge | Pending |
+
+**Pull Request:** [PR #102 – Sprint 4 Automated Testing and Quality Assurance](https://github.com/sahraali252/SSHAAM/pull/102)
+
+**CI Evidence:** [Pull Request Checks](https://github.com/sahraali252/SSHAAM/pull/102/checks)
+
+## 7. Repository Evidence
 
 | Contribution | Evidence |
 |---|---|
-| Backend testing | [Commit bd279fe](https://github.com/sahraali252/SSHAAM/commit/bd279fe) |
-| Dependency and lint maintenance | [Commit 09e9046](https://github.com/sahraali252/SSHAAM/commit/09e9046) |
-| Frontend testing | [Commit 38b31ea](https://github.com/sahraali252/SSHAAM/commit/38b31ea) |
-| Individual development branch | [hiba/sprint4-testing](https://github.com/sahraali252/SSHAAM/tree/hiba/sprint4-testing) |
-| Testing report | [Acceptance and Regression Testing](../acceptance-and-regression-testing.md) |
-| Backend testing evidence | [Backend Results](../testing-evidence/backend-tests.txt) |
-| Frontend testing evidence | [Frontend Results](../testing-evidence/frontend-tests.txt) |
-| Static analysis evidence | [Static Analysis Results](../testing-evidence/static-analysis.txt) |
-| Security audit evidence | [Security Audit](../testing-evidence/security-audit.txt) |
-| Production build evidence | [Build Results](../testing-evidence/build.txt) |
+| Backend testing and coverage | [Commit bd279fe](https://github.com/sahraali252/SSHAAM/commit/bd279fe) |
+| Dependency updates and maintenance | [Commit 09e9046](https://github.com/sahraali252/SSHAAM/commit/09e9046) |
+| Frontend job search tests | [Commit 38b31ea](https://github.com/sahraali252/SSHAAM/commit/38b31ea) |
+| Testing documentation | [Commit 8e66343](https://github.com/sahraali252/SSHAAM/commit/8e66343) |
+| Sprint 4 contributions | [Pull Request #102](https://github.com/sahraali252/SSHAAM/pull/102) |
 | Continuous integration | [GitHub Actions](https://github.com/sahraali252/SSHAAM/actions) |
 
-## 9. Individual Documentation
+### Testing Evidence
 
-My Sprint 4 contributions are documented in:
+- [Backend Tests and Coverage](../testing-evidence/backend-tests.txt)
+- [Frontend Tests](../testing-evidence/frontend-tests.txt)
+- [Frontend Coverage](../testing-evidence/frontend-coverage.txt)
+- [Static Analysis Results](../testing-evidence/static-analysis.txt)
+- [Dependency Security Audit](../testing-evidence/security-audit.txt)
+- [Production Build](../testing-evidence/build.txt)
+
+## 8. Individual Documentation
+
+I prepared the following documents to record my Sprint 4 contributions:
 
 - [Acceptance and Regression Testing Report](../acceptance-and-regression-testing.md)
-- [Testing Evidence](../testing-evidence)
 - [Sprint 4 AI Usage Log](../../../AI_Log/Hiba_Tydrini/Sprint4_AI_Usage_Log.md)
-- [Personal Reports Folder](../../../AI_Log/Hiba_Tydrini)
+- [Individual Sprint 4 PDF Report](../../../AI_Log/Hiba_Tydrini/Sprint_4_Report_Hiba_Tydrini.pdf)
 
-I used ChatGPT to help identify missing test scenarios, generate test code, understand coverage results and debug testing issues. I ran the tests locally to verify the generated code and its compatibility with the existing project.
+I used ChatGPT to help identify testing gaps, generate test code, understand coverage results, debug issues and organize the testing documentation.
 
-## 10. Contribution Summary
+I verified the generated tests by running them against the existing project and reviewing the results.
 
-My main contribution during Sprint 4 was improving the quality and reliability of CareerConnect through automated testing and maintenance.
+## 9. Contribution Summary
 
-I added 31 backend tests and 8 frontend tests, bringing the total number of automated tests to 222. I also increased backend coverage from 80% to 93%, resolved two reported dependency vulnerabilities and fixed a static analysis warning.
+My main contribution during Sprint 4 was improving the testing coverage and overall reliability of CareerConnect.
 
-I documented the testing results so that the team can review the changes and use the evidence during the final project presentation.
+I added 31 backend tests and eight frontend tests, bringing the total number of automated tests to 222.
 
-Three static analysis warnings remain, and frontend coverage was not measured. External services were mocked in relevant tests. Remote CI verification and teammate review of my branch are still pending.
+Backend coverage increased from 80% to 93%. Frontend statement coverage reached 68.55%, with the job search page reaching 97.97%.
+
+I also reduced the remaining static analysis warnings, resolved two reported dependency vulnerabilities and verified that the production build completed successfully.
+
+My contributions helped provide additional evidence that the existing and newly implemented features work under the tested conditions.
+
+Some frontend coverage gaps and static analysis warnings remain. Authentication and ownership enforcement on profile and resume endpoints also require further review.
+
+My work is documented through automated tests, coverage reports, GitHub commits, continuous integration results and Pull Request #102.
 
 ## Repository Reference
 

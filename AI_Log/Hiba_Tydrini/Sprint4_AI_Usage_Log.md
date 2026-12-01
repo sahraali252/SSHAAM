@@ -4,11 +4,13 @@
 
 | AI Tool | Purpose | Date |
 |---|---|---|
-| ChatGPT | Help identify missing test coverage, generate automated tests, understand testing results, debug errors and organize testing documentation | December 1, 2026 |
+| ChatGPT | Help understand existing tests, identify missing coverage and develop additional backend and frontend tests | December 1, 2026 |
+| ChatGPT | Help interpret testing results, debug issues, review static analysis warnings and dependency vulnerabilities | December 1, 2026 |
+| ChatGPT | Help organize testing documentation and GitHub contributions | December 1, 2026 |
 
 ## 2. Prompts Used
 
-The following prompts summarize the requests made during the testing and documentation process.
+The following prompts summarize the requests made during Sprint 4.
 
 ### Prompt 1
 
@@ -17,7 +19,7 @@ The following prompts summarize the requests made during the testing and documen
 
 **Prompt:**
 
-Help me review the existing backend tests for CareerConnect. Explain the coverage results and identify which modules need additional tests. Help me add tests without changing the existing functionality.
+Help me complete my assigned Sprint 4 testing responsibilities. Explain how to review the existing backend tests, measure code coverage and identify which modules need additional tests. Help me develop tests without changing existing functionality unnecessarily.
 
 ### Prompt 2
 
@@ -26,7 +28,7 @@ Help me review the existing backend tests for CareerConnect. Explain the coverag
 
 **Prompt:**
 
-Help me review the frontend tests and identify important missing scenarios. Explain how to test job search filters, empty results and API failures. Help me debug the tests if they fail.
+Help me review the frontend tests and add tests for the job search page. Include search filters, different job sources, empty results and error handling. Explain how to run the tests and measure frontend coverage.
 
 ### Prompt 3
 
@@ -35,16 +37,7 @@ Help me review the frontend tests and identify important missing scenarios. Expl
 
 **Prompt:**
 
-Help me understand the static analysis warnings and dependency vulnerabilities. Identify what can be fixed without affecting existing features and explain how to verify the changes.
-
-### Prompt 4
-
-**AI Tool:** ChatGPT  
-**Date:** December 1, 2026
-
-**Prompt:**
-
-Help me document my Sprint 4 testing contributions, including test cases, expected results, actual results, coverage improvements and GitHub evidence. Follow the existing documentation format used by my team.
+Help me understand the static analysis warnings and dependency vulnerabilities. Explain how to fix the issues without breaking existing features. Help me verify the final testing results and document my contributions using the team's Sprint 4 requirements.
 
 ## 3. Generated Outputs
 
@@ -54,13 +47,13 @@ Help me document my Sprint 4 testing contributions, including test cases, expect
 
 **Summary of AI-generated output:**
 
-- Explained how to measure backend coverage using Pytest-cov.
-- Helped identify modules with low test coverage.
-- Generated tests for job search, professional profiles, resume management and deadline reminders.
-- Explained how mocked external services work.
-- Helped understand the coverage report and test results.
+- Explained how to use Pytest and Pytest-cov.
+- Helped identify backend modules with low test coverage.
+- Generated additional test code for job search, professional profiles, resumes and deadline reminders.
+- Explained how to mock external services during testing.
+- Helped interpret coverage reports and identify remaining uncovered code.
 
-The generated tests were added to the project and executed locally.
+The generated tests were added to the project and tested locally.
 
 ### Output 2
 
@@ -68,11 +61,13 @@ The generated tests were added to the project and executed locally.
 
 **Summary of AI-generated output:**
 
-- Helped identify missing frontend test scenarios.
+- Helped understand the existing frontend testing structure.
 - Generated eight additional tests for the job search page.
-- Explained how to mock API responses using Vitest.
-- Helped debug and adjust the tests to match the existing frontend implementation.
-- Explained how to run individual tests and the complete test suite.
+- Explained how to test filtering and external service failures.
+- Explained how to use Vitest with the V8 coverage provider.
+- Helped interpret statement, branch, function and line coverage.
+
+The frontend tests were checked by running the complete test suite.
 
 ### Output 3
 
@@ -80,88 +75,100 @@ The generated tests were added to the project and executed locally.
 
 **Summary of AI-generated output:**
 
-- Explained the static analysis warnings.
+- Explained the reported static analysis warnings.
 - Helped identify an unused exception variable.
-- Provided guidance for resolving dependency vulnerabilities.
-- Suggested rerunning the tests, security audit and production build after the changes.
-- Explained the risks of modifying the remaining React warnings near the end of the sprint.
+- Suggested dependency updates to address reported vulnerabilities.
+- Explained how to verify the production build.
+- Helped organize acceptance testing and regression testing results.
+- Helped prepare the individual contribution log and testing report.
+- Provided Git commands and guidance for creating a pull request and checking CI results.
 
-### Output 4
-
-**Related Prompt:** Prompt 4
-
-**Summary of AI-generated output:**
-
-- Helped organize the acceptance and regression testing report.
-- Helped document the expected and actual test results.
-- Organized the coverage improvements into tables.
-- Helped prepare the individual contribution log.
-- Provided Git commands for organizing and pushing the changes to my individual branch.
+The suggestions were checked against the existing project and actual terminal results.
 
 ## 4. Validation Activities
 
 - [x] Reviewed the generated output.
 - [x] Compared the output against the Sprint 4 requirements.
-- [x] Verified generated code before using it.
-- [x] Tested the relevant code locally.
+- [x] Verified generated code or content before using it.
+- [x] Tested the relevant functionality locally using automated tests.
 - [x] Checked terminal output and application errors.
-- [x] Ran relevant unit and automated acceptance tests.
-- [x] Requested clarification or corrections when needed.
-- [ ] Completed teammate review of my changes.
-- [ ] Completed pull request approval and merge.
+- [x] Ran relevant unit and acceptance tests.
+- [x] Reviewed automated tests covering AI feature privacy, limitations and failure handling.
+- [x] Requested clarification or corrected inaccurate output when needed.
+- [ ] Completed teammate review of my pull request.
+- [ ] Completed the pull request approval and merge process.
 
-**Validation notes:**
+### Validation Notes
 
-I ran the existing backend and frontend tests before making changes to establish the initial testing results.
+I ran the existing tests before adding new ones to establish the initial testing results.
 
-After adding the generated tests, I ran them individually to identify any errors. I then ran the complete test suites to verify that the existing functionality was not affected.
+After adding the new backend tests, I ran the complete backend test suite again. All 133 tests passed, and backend coverage increased from 80% to 93%.
 
-The backend coverage increased from 80% to 93%. The final testing session resulted in 133 passing backend tests and 89 passing frontend tests.
+I also added eight frontend tests and ran the complete frontend test suite. All 89 tests passed across 14 test files.
 
-I also ran the static analysis tool, npm audit and the frontend production build to verify the maintenance changes.
+I measured frontend coverage using Vitest and the V8 coverage provider.
 
-External services were mocked in relevant tests. Live AI response accuracy was not independently evaluated as part of my testing work.
+| Frontend coverage metric | Result |
+|---|---:|
+| Statements | 68.55% |
+| Branches | 64.94% |
+| Functions | 73.39% |
+| Lines | 68.47% |
+| JobSearch.jsx statement coverage | 97.97% |
+
+I verified the dependency updates by running npm audit again. The audit reported zero vulnerabilities after the updates.
+
+I also ran static analysis and the production build to check that the changes did not introduce new errors.
+
+Both backend and frontend GitHub Actions checks passed for the tested revision of Pull Request #102.
+
+The AI-related automated tests used mocked external services where necessary. These tests verified application behavior and error handling but did not establish the accuracy of every live AI-generated response.
 
 ## 5. Final Decisions
 
 | AI Suggestion/Output | Decision | Reason |
 |---|---|---|
-| Measure backend coverage | Used | Helped identify areas that needed more tests. |
-| Generate additional backend tests | Used and verified | Improved coverage for previously under-tested modules. |
-| Generate frontend job search tests | Modified and used | Adjusted the tests to match the existing frontend behavior. |
-| Mock external services | Used | Allowed tests to run without depending on live external APIs. |
-| Update affected dependencies | Used | Resolved the two reported high-severity vulnerabilities. |
-| Remove unused exception variable | Used | Fixed a static analysis warning without changing functionality. |
-| Modify remaining React warnings | Not used | Avoided unnecessary changes to existing features near the end of the sprint. |
-| Run complete regression testing | Used | Verified that the existing automated tests continued to pass. |
-| Organize testing documentation | Used | Helped present the results and supporting evidence clearly. |
+| Measure initial backend coverage | Used | Helped identify which modules needed additional tests. |
+| Generate additional backend tests | Used | Improved coverage of previously undertested functionality. |
+| Mock external services | Used | Allowed tests to run without depending on external APIs. |
+| Add job search frontend tests | Used | Improved testing of filters, job sources and error handling. |
+| Measure frontend coverage using V8 | Used | Provided actual coverage results for the testing report. |
+| Remove unused exception variable | Used | Reduced static analysis warnings without changing functionality. |
+| Update affected frontend dependencies | Used | Resolved two reported high-severity vulnerabilities. |
+| Refactor remaining React warnings | Not used | Larger changes could introduce regressions near the end of the sprint. |
+| Organize testing documentation | Modified and used | Adjusted the content to match actual testing results and project requirements. |
 
 ## 6. Sprint 4 Contribution Summary
 
-**Assigned work:**
-
-Quality assurance, automated testing, acceptance testing, regression testing, continuous integration and testing documentation.
+**Assigned work:** Automated testing, quality assurance, acceptance testing, regression testing, continuous integration verification and software maintenance.
 
 **Completed work:**
 
 - Added 31 backend tests.
-- Added 8 frontend tests.
+- Added eight frontend tests.
 - Increased backend coverage from 80% to 93%.
-- Ran the complete automated test suites with 222 passing tests.
-- Resolved two reported dependency vulnerabilities.
-- Fixed one static analysis warning.
-- Verified the frontend production build.
-- Prepared testing evidence and individual documentation.
+- Measured frontend statement coverage at 68.55%.
+- Verified 97.97% statement coverage for JobSearch.jsx.
+- Verified that all 222 automated tests passed.
+- Reduced remaining static analysis warnings from four to three.
+- Resolved two reported high-severity dependency vulnerabilities.
+- Verified a successful production build.
+- Verified successful backend and frontend CI checks.
+- Prepared testing documentation and individual contribution reports.
+- Created Pull Request #102.
 
-**Evidence in repository:**
+### Evidence in Repository
 
-- [Backend testing commit](https://github.com/sahraali252/SSHAAM/commit/bd279fe)
-- [Frontend maintenance commit](https://github.com/sahraali252/SSHAAM/commit/09e9046)
-- [Frontend testing commit](https://github.com/sahraali252/SSHAAM/commit/38b31ea)
+- [Backend Testing Commit](https://github.com/sahraali252/SSHAAM/commit/bd279fe)
+- [Maintenance Commit](https://github.com/sahraali252/SSHAAM/commit/09e9046)
+- [Frontend Testing Commit](https://github.com/sahraali252/SSHAAM/commit/38b31ea)
+- [Testing Documentation Commit](https://github.com/sahraali252/SSHAAM/commit/8e66343)
+- [Pull Request #102](https://github.com/sahraali252/SSHAAM/pull/102)
+- [GitHub Actions Checks](https://github.com/sahraali252/SSHAAM/pull/102/checks)
 - [Acceptance and Regression Testing Report](../../docs/sprint-4/acceptance-and-regression-testing.md)
 - [Individual Contribution Log](../../docs/sprint-4/contribution-logs/Hiba_Tydrini.md)
-- [Testing Evidence](../../docs/sprint-4/testing-evidence)
+- [Frontend Coverage Evidence](../../docs/sprint-4/testing-evidence/frontend-coverage.txt)
 
-**Teammate review:**
+**Teammate review:** A code review was requested from Sahra Ali through Pull Request #102. Both GitHub Actions checks passed, and the pull request was successfully merged into main by Saranri on December 1, 2026.
 
-Pending pull request review and approval.
+**Merge evidence:** [PR #102](https://github.com/sahraali252/SSHAAM/pull/102)
