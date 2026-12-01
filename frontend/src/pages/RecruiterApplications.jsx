@@ -1,5 +1,4 @@
-
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./RecruiterApplications.css";
 
@@ -26,6 +25,12 @@ function RecruiterApplications() {
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
 
+  const [appliedFilters, setAppliedFilters] = useState({
+    status: "",
+    start: "",
+    end: "",
+  });
+
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
 
@@ -40,39 +45,41 @@ function RecruiterApplications() {
       return;
     }
 
+    const loadPostings = async () => {
+      try {
+        const response = await fetch(
+          `${API_URL}/recruiter/job-postings/?include_archived=true`,
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(
+            data.detail || "Unable to load job postings."
+          );
+        }
+
+        setPostings(data);
+
+        if (data.length > 0) {
+          setSelectedPosting(data[0].id);
+        } else {
+          setMessage("You do not have any job postings yet.");
+        }
+      } catch (error) {
+        setMessage(error.message);
+      }
+    };
+
     loadPostings();
   }, [token, userRole, navigate]);
 
-  const loadPostings = async () => {
-    try {
-      const response = await fetch(
-        `${API_URL}/recruiter/job-postings/?include_archived=true`,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.detail || "Unable to load job postings.");
-      }
-
-      setPostings(data);
-
-      if (data.length > 0) {
-        setSelectedPosting(data[0].id);
-      } else {
-        setMessage("You do not have any job postings yet.");
-      }
-    } catch (error) {
-      setMessage(error.message);
-    }
-  };
-
-  const loadApplications = async () => {
+  const loadApplications = useCallback(async (signal) => {
     if (!selectedPosting) return;
 
     setLoading(true);
@@ -81,19 +88,26 @@ function RecruiterApplications() {
     try {
       const params = new URLSearchParams();
 
-      if (statusFilter) {
-        params.append("status_filter", statusFilter);
+      if (appliedFilters.status) {
+        params.append("status_filter", appliedFilters.status);
       }
 
-      if (startDate) {
-        params.append("start_date", `${startDate}T00:00:00`);
+      if (appliedFilters.start) {
+        params.append(
+          "start_date",
+          `${appliedFilters.start}T00:00:00`
+        );
       }
 
-      if (endDate) {
-        params.append("end_date", `${endDate}T23:59:59`);
+      if (appliedFilters.end) {
+        params.append(
+          "end_date",
+          `${appliedFilters.end}T23:59:59`
+        );
       }
 
       const queryString = params.toString();
+
       const url =
         `${API_URL}/recruiter/applications/job-postings/${selectedPosting}` +
         (queryString ? `?${queryString}` : "");
@@ -102,28 +116,61 @@ function RecruiterApplications() {
         headers: {
           Authorization: `Bearer ${token}`,
         },
+        signal,
       });
 
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.detail || "Unable to load applications.");
+        throw new Error(
+          data.detail || "Unable to load applications."
+        );
       }
 
-      setApplications(data);
+      if (!signal.aborted) {
+        setApplications(data);
+      }
     } catch (error) {
-      setMessage(error.message);
-      setApplications([]);
+      if (!signal.aborted) {
+        setMessage(error.message);
+        setApplications([]);
+      }
     } finally {
-      setLoading(false);
+      if (!signal.aborted) {
+        setLoading(false);
+      }
     }
-  };
+  }, [selectedPosting, appliedFilters, token]);
 
   useEffect(() => {
-    if (selectedPosting) {
-      loadApplications();
+    if (!selectedPosting || !token || userRole !== "recruiter") {
+      return;
     }
-  }, [selectedPosting]);
+
+    const controller = new AbortController();
+
+    loadApplications(controller.signal);
+
+    return () => controller.abort();
+  }, [selectedPosting, token, userRole, loadApplications]);
+
+  const handleApplyFilters = () => {
+    setAppliedFilters({
+      status: statusFilter,
+      start: startDate,
+      end: endDate,
+    });
+  };
+
+  const handlePostingChange = (event) => {
+    setSelectedPosting(event.target.value);
+
+    setAppliedFilters({
+      status: statusFilter,
+      start: startDate,
+      end: endDate,
+    });
+  };
 
   const handleStatusChange = async (applicationId, newStatus) => {
     try {
@@ -142,7 +189,9 @@ function RecruiterApplications() {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.detail || "Unable to update status.");
+        throw new Error(
+          data.detail || "Unable to update status."
+        );
       }
 
       setApplications((current) =>
@@ -164,6 +213,7 @@ function RecruiterApplications() {
     localStorage.removeItem("user_id");
     localStorage.removeItem("user_email");
     localStorage.removeItem("user_role");
+
     navigate("/login");
   };
 
@@ -188,14 +238,17 @@ function RecruiterApplications() {
 
       <section className="applications-content">
         <h2>Candidate Applications</h2>
-        <p>Review candidates and manage their application status.</p>
+
+        <p>
+          Review candidates and manage their application status.
+        </p>
 
         <div className="application-filters">
           <label>
             Job posting
             <select
               value={selectedPosting}
-              onChange={(event) => setSelectedPosting(event.target.value)}
+              onChange={handlePostingChange}
             >
               {postings.map((posting) => (
                 <option key={posting.id} value={posting.id}>
@@ -209,9 +262,12 @@ function RecruiterApplications() {
             Application status
             <select
               value={statusFilter}
-              onChange={(event) => setStatusFilter(event.target.value)}
+              onChange={(event) =>
+                setStatusFilter(event.target.value)
+              }
             >
               <option value="">All statuses</option>
+
               {statuses.map((status) => (
                 <option key={status} value={status}>
                   {status}
@@ -225,7 +281,9 @@ function RecruiterApplications() {
             <input
               type="date"
               value={startDate}
-              onChange={(event) => setStartDate(event.target.value)}
+              onChange={(event) =>
+                setStartDate(event.target.value)
+              }
             />
           </label>
 
@@ -234,13 +292,15 @@ function RecruiterApplications() {
             <input
               type="date"
               value={endDate}
-              onChange={(event) => setEndDate(event.target.value)}
+              onChange={(event) =>
+                setEndDate(event.target.value)
+              }
             />
           </label>
 
           <button
             className="filter-button"
-            onClick={loadApplications}
+            onClick={handleApplyFilters}
             disabled={!selectedPosting || loading}
           >
             Apply Filters
@@ -279,29 +339,55 @@ function RecruiterApplications() {
 
                 <p>
                   <strong>Applied:</strong>{" "}
-                  {new Date(application.application_date).toLocaleDateString()}
+                  {new Date(
+                    application.application_date
+                  ).toLocaleDateString()}
                 </p>
 
                 {application.profile && (
                   <div className="candidate-profile">
                     <h4>Candidate Profile</h4>
+
                     {application.profile.headline && (
-                      <p><strong>Headline:</strong> {application.profile.headline}</p>
+                      <p>
+                        <strong>Headline:</strong>{" "}
+                        {application.profile.headline}
+                      </p>
                     )}
+
                     {application.profile.location && (
-                      <p><strong>Location:</strong> {application.profile.location}</p>
+                      <p>
+                        <strong>Location:</strong>{" "}
+                        {application.profile.location}
+                      </p>
                     )}
+
                     {application.profile.bio && (
-                      <p><strong>About:</strong> {application.profile.bio}</p>
+                      <p>
+                        <strong>About:</strong>{" "}
+                        {application.profile.bio}
+                      </p>
                     )}
+
                     {application.profile.skills && (
-                      <p><strong>Skills:</strong> {application.profile.skills}</p>
+                      <p>
+                        <strong>Skills:</strong>{" "}
+                        {application.profile.skills}
+                      </p>
                     )}
+
                     {application.profile.education && (
-                      <p><strong>Education:</strong> {application.profile.education}</p>
+                      <p>
+                        <strong>Education:</strong>{" "}
+                        {application.profile.education}
+                      </p>
                     )}
+
                     {application.profile.experience && (
-                      <p><strong>Experience:</strong> {application.profile.experience}</p>
+                      <p>
+                        <strong>Experience:</strong>{" "}
+                        {application.profile.experience}
+                      </p>
                     )}
                   </div>
                 )}
@@ -309,6 +395,7 @@ function RecruiterApplications() {
                 {application.resume && (
                   <p>
                     <strong>Resume:</strong>{" "}
+
                     <a
                       href={application.resume.view_url}
                       target="_blank"
@@ -325,6 +412,7 @@ function RecruiterApplications() {
 
                 <label className="status-update">
                   Update application status
+
                   <select
                     value={application.status}
                     onChange={(event) =>

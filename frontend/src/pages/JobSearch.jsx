@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import "./JobSearch.css";
 import { parseApiDate } from "../utils/dates";
@@ -27,7 +27,11 @@ function JobSearch() {
   const [postingsLoading, setPostingsLoading] = useState(true);
   const [postingsError, setPostingsError] = useState("");
   const [jobsError, setJobsError] = useState("");
-  const [filters, setFilters] = useState({ keyword: "", location: "", category: "" });
+  const [filters, setFilters] = useState({
+    keyword: "",
+    location: "",
+    category: "",
+  });
 
   // Store search filters
   const [keyword, setKeyword] = useState("");
@@ -35,38 +39,36 @@ function JobSearch() {
   const [category, setCategory] = useState("");
 
   // Store loading state and selected job
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [selectedJob, setSelectedJob] = useState(null);
 
   // Navigate between pages
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
+
   // Applied job ids -> status, so Apply buttons become "Already applied"
   const appliedJobs = useAppliedJobs();
 
-  // Fetch available jobs from the backend
-  const fetchJobs = async () => {
-    setLoading(true);
-    setJobsError("");
-    setFilters({ keyword, location, category });
-
+  // Fetch available jobs from the backend using submitted filters
+  const fetchJobs = useCallback(async (submittedFilters, signal) => {
     try {
       const params = new URLSearchParams();
 
-      if (keyword) {
-        params.append("keyword", keyword);
+      if (submittedFilters.keyword) {
+        params.append("keyword", submittedFilters.keyword);
       }
 
-      if (location) {
-        params.append("location", location);
+      if (submittedFilters.location) {
+        params.append("location", submittedFilters.location);
       }
 
-      if (category) {
-        params.append("category", category);
+      if (submittedFilters.category) {
+        params.append("category", submittedFilters.category);
       }
 
       const response = await fetch(
-        `http://127.0.0.1:8000/jobs/?${params.toString()}`
+        `http://127.0.0.1:8000/jobs/?${params.toString()}`,
+        { signal }
       );
 
       if (!response.ok) {
@@ -75,63 +77,133 @@ function JobSearch() {
 
       const data = await response.json();
 
-      setJobs(data.jobs || []);
+      if (!signal.aborted) {
+        setJobs(data.jobs || []);
+      }
     } catch (error) {
-      console.error("Unable to load jobs:", error);
-      setJobs([]);
-      setJobsError("External listings are temporarily unavailable. You can still browse direct postings.");
+      if (!signal.aborted) {
+        console.error("Unable to load jobs:", error);
+        setJobs([]);
+        setJobsError(
+          "External listings are temporarily unavailable. You can still browse direct postings."
+        );
+      }
     } finally {
-      setLoading(false);
+      if (!signal.aborted) {
+        setLoading(false);
+      }
     }
-  };
+  }, []);
 
-  // Load jobs when the page opens
+  // Load external jobs when submitted filters change
   useEffect(() => {
-    fetchJobs();
     const controller = new AbortController();
+
+    fetchJobs(filters, controller.signal);
+
+    return () => controller.abort();
+  }, [filters, fetchJobs]);
+
+  // Load direct recruiter postings when the page opens
+  useEffect(() => {
+    const controller = new AbortController();
+
     const loadPostings = async () => {
       try {
-        const response = await fetch("http://127.0.0.1:8000/job-postings/", { signal: controller.signal });
+        const response = await fetch(
+          "http://127.0.0.1:8000/job-postings/",
+          { signal: controller.signal }
+        );
+
         const data = await response.json();
-        if (!response.ok) throw new Error(data.detail || "Unable to load direct postings.");
-        setPostings(data);
+
+        if (!response.ok) {
+          throw new Error(
+            data.detail || "Unable to load direct postings."
+          );
+        }
+
+        if (!controller.signal.aborted) {
+          setPostings(data);
+        }
       } catch (error) {
-        if (error.name !== "AbortError") setPostingsError("Direct postings are temporarily unavailable. You can still browse external listings.");
+        if (!controller.signal.aborted) {
+          setPostingsError(
+            "Direct postings are temporarily unavailable. You can still browse external listings."
+          );
+        }
       } finally {
-        if (!controller.signal.aborted) setPostingsLoading(false);
+        if (!controller.signal.aborted) {
+          setPostingsLoading(false);
+        }
       }
     };
+
     loadPostings();
+
     return () => controller.abort();
   }, []);
 
   // Direct postings use the same submitted filters as the external search.
   // Their API has no category field, so employment type is searchable here.
-  const directJobs = postings.filter(posting =>
-    `${posting.title} ${posting.company_name} ${posting.description}`.toLowerCase().includes(filters.keyword.trim().toLowerCase()) &&
-    (posting.location || "").toLowerCase().includes(filters.location.trim().toLowerCase()) &&
-    `${posting.employment_type} ${posting.title} ${posting.description}`.toLowerCase().includes(filters.category.trim().toLowerCase())
-  ).map(toDirectJob);
+  const directJobs = postings
+    .filter(
+      (posting) =>
+        `${posting.title} ${posting.company_name} ${posting.description}`
+          .toLowerCase()
+          .includes(filters.keyword.trim().toLowerCase()) &&
+        (posting.location || "")
+          .toLowerCase()
+          .includes(filters.location.trim().toLowerCase()) &&
+        `${posting.employment_type} ${posting.title} ${posting.description}`
+          .toLowerCase()
+          .includes(filters.category.trim().toLowerCase())
+    )
+    .map(toDirectJob);
+
   const visibleJobs = [...jobs, ...directJobs];
 
   // US-17: a shared link (/jobs?posting=<id>) opens that recruiter posting's details.
   // It is looked up in the active postings already loaded; no extra API call.
   const sharedPostingId = searchParams.get("posting");
-  const sharedPosting = sharedPostingId && !postingsLoading
-    ? postings.find((posting) => String(posting.id) === sharedPostingId)
-    : undefined;
-  const sharedJobMissing = Boolean(sharedPostingId) && !postingsLoading && !postingsError && !sharedPosting;
-  const detailJob = selectedJob || (sharedPosting ? toDirectJob(sharedPosting) : null);
+
+  const sharedPosting =
+    sharedPostingId && !postingsLoading
+      ? postings.find(
+          (posting) => String(posting.id) === sharedPostingId
+        )
+      : undefined;
+
+  const sharedJobMissing =
+    Boolean(sharedPostingId) &&
+    !postingsLoading &&
+    !postingsError &&
+    !sharedPosting;
+
+  const detailJob =
+    selectedJob ||
+    (sharedPosting ? toDirectJob(sharedPosting) : null);
 
   const closeDetails = () => {
     setSelectedJob(null);
-    if (sharedPostingId) setSearchParams({}, { replace: true });
+
+    if (sharedPostingId) {
+      setSearchParams({}, { replace: true });
+    }
   };
 
   // Handle job search
   const handleSearch = (event) => {
     event.preventDefault();
-    fetchJobs();
+
+    setLoading(true);
+    setJobsError("");
+
+    setFilters({
+      keyword,
+      location,
+      category,
+    });
   };
 
   // Format job location
@@ -152,12 +224,22 @@ function JobSearch() {
   // US-17: recruiter postings share their /jobs?posting=<id> link; external
   // Himalayas jobs share their own himalayas.app page, or no button without one.
   const renderShareButton = (job) => {
-    if (job.direct) return <ShareJobButton posting={job} />;
+    if (job.direct) {
+      return <ShareJobButton posting={job} />;
+    }
+
     const externalUrl = getExternalJobUrl(job);
+
     if (!externalUrl) return null;
+
     return (
       <ShareJobButton
-        posting={{ id: job.guid, title: job.title, company_name: job.companyName, location: formatLocation(job) }}
+        posting={{
+          id: job.guid,
+          title: job.title,
+          company_name: job.companyName,
+          location: formatLocation(job),
+        }}
         url={externalUrl}
       />
     );
@@ -202,16 +284,35 @@ function JobSearch() {
 
           {/* Job description */}
           {detailJob.direct ? (
-            <div className="direct-job-description">{detailJob.description}</div>
+            <div className="direct-job-description">
+              {detailJob.description}
+            </div>
           ) : (
-            <div dangerouslySetInnerHTML={{ __html: detailJob.description }} />
+            <div
+              dangerouslySetInnerHTML={{
+                __html: detailJob.description,
+              }}
+            />
           )}
-          {detailJob.deadline && <p><strong>Deadline:</strong> {parseApiDate(detailJob.deadline)?.toLocaleString()}</p>}
+
+          {detailJob.deadline && (
+            <p>
+              <strong>Deadline:</strong>{" "}
+              {parseApiDate(
+                detailJob.deadline
+              )?.toLocaleString()}
+            </p>
+          )}
 
           <div className="job-detail-actions">
+
             {/* Navigate to internal Job Application page, unless already applied */}
             {appliedJobs.has(getApplicationJobId(detailJob)) ? (
-              <AlreadyApplied status={appliedJobs.get(getApplicationJobId(detailJob))} />
+              <AlreadyApplied
+                status={appliedJobs.get(
+                  getApplicationJobId(detailJob)
+                )}
+              />
             ) : (
               <button
                 type="button"
@@ -238,9 +339,9 @@ function JobSearch() {
                 Apply for this job
               </button>
             )}
+
             {renderShareButton(detailJob)}
           </div>
-
         </div>
       </div>
     );
@@ -253,10 +354,12 @@ function JobSearch() {
 
         <div className="job-search-header">
           <p className="eyebrow">YOUR NEXT CHAPTER</p>
+
           <h1>Find Your Next Opportunity</h1>
 
           <p>
-            Direct connections. More possibilities. Find your next role in one place.
+            Direct connections. More possibilities. Find your
+            next role in one place.
           </p>
         </div>
 
@@ -302,10 +405,27 @@ function JobSearch() {
 
         {/* Loading message */}
         {loading && <p>Loading jobs...</p>}
-        {postingsLoading && <p role="status">Loading direct postings...</p>}
-        {jobsError && <p role="alert">{jobsError}</p>}
-        {postingsError && <p role="alert">{postingsError}</p>}
-        {sharedJobMissing && <p className="shared-job-missing" role="alert">This job is no longer available.</p>}
+
+        {postingsLoading && (
+          <p role="status">Loading direct postings...</p>
+        )}
+
+        {jobsError && (
+          <p role="alert">{jobsError}</p>
+        )}
+
+        {postingsError && (
+          <p role="alert">{postingsError}</p>
+        )}
+
+        {sharedJobMissing && (
+          <p
+            className="shared-job-missing"
+            role="alert"
+          >
+            This job is no longer available.
+          </p>
+        )}
 
         {/* Number of search results */}
         {!loading && !postingsLoading && (
@@ -318,48 +438,74 @@ function JobSearch() {
         {/* Display available jobs */}
         <div className="job-list">
           {visibleJobs.map((job) => (
-              <div
-                className="job-card"
-                key={`${job.direct ? "direct" : "external"}-${job.guid}`}
+            <div
+              className="job-card"
+              key={`${job.direct ? "direct" : "external"}-${job.guid}`}
+            >
+              <span
+                className={`job-source ${
+                  job.direct ? "job-source-direct" : ""
+                }`}
               >
-                <span className={`job-source ${job.direct ? "job-source-direct" : ""}`}>{job.direct ? "CareerConnect / Direct posting" : "Himalayas / External listing"}</span>
-                <h2>{job.title}</h2>
+                {job.direct
+                  ? "CareerConnect / Direct posting"
+                  : "Himalayas / External listing"}
+              </span>
 
-                <p className="job-company">
-                  {job.companyName}
-                </p>
+              <h2>{job.title}</h2>
 
+              <p className="job-company">
+                {job.companyName}
+              </p>
+
+              <p className="job-location">
+                {formatLocation(job)}
+              </p>
+
+              {job.employmentType && (
                 <p className="job-location">
-                  {formatLocation(job)}
+                  {job.employmentType}
                 </p>
-                {job.employmentType && <p className="job-location">{job.employmentType}</p>}
-                {job.deadline && <p className="job-location">Deadline: {parseApiDate(job.deadline)?.toLocaleString()}</p>}
+              )}
 
-                <p className="job-description">
-                  {job.excerpt ||
-                    "No description available."}
+              {job.deadline && (
+                <p className="job-location">
+                  Deadline:{" "}
+                  {parseApiDate(
+                    job.deadline
+                  )?.toLocaleString()}
                 </p>
+              )}
 
-                <div className="job-card-actions">
-                  <button
-                    className="job-details-button"
-                    onClick={() => setSelectedJob(job)}
-                  >
-                    View Details
-                  </button>
-                  {renderShareButton(job)}
-                </div>
+              <p className="job-description">
+                {job.excerpt ||
+                  "No description available."}
+              </p>
+
+              <div className="job-card-actions">
+                <button
+                  className="job-details-button"
+                  onClick={() => setSelectedJob(job)}
+                >
+                  View Details
+                </button>
+
+                {renderShareButton(job)}
               </div>
-            ))}
+            </div>
+          ))}
         </div>
 
         {/* No results message */}
-          {!loading && !postingsLoading && !jobsError && !postingsError && visibleJobs.length === 0 && (
-          <p>
-            No jobs found. Try changing your search.
-          </p>
-        )}
-
+        {!loading &&
+          !postingsLoading &&
+          !jobsError &&
+          !postingsError &&
+          visibleJobs.length === 0 && (
+            <p>
+              No jobs found. Try changing your search.
+            </p>
+          )}
       </div>
     </div>
   );

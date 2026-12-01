@@ -25,37 +25,37 @@ function Profile() {
       return;
     }
 
+    const loadProfile = async () => {
+      try {
+        const response = await fetch(
+          `http://localhost:8000/profiles/${userId}`
+        );
+
+        if (response.status === 404) {
+          return;
+        }
+
+        if (!response.ok) {
+          throw new Error("Could not load profile.");
+        }
+
+        const data = await response.json();
+
+        setProfile({
+          headline: data.headline || "",
+          location: data.location || "",
+          bio: data.bio || "",
+          skills: data.skills || "",
+          education: data.education || "",
+          experience: data.experience || "",
+        });
+      } catch {
+        setMessage("Unable to load your profile.");
+      }
+    };
+
     loadProfile();
   }, [userId, navigate]);
-
-  const loadProfile = async () => {
-    try {
-      const response = await fetch(
-        `http://localhost:8000/profiles/${userId}`
-      );
-
-      if (response.status === 404) {
-        return;
-      }
-
-      if (!response.ok) {
-        throw new Error("Could not load profile.");
-      }
-
-      const data = await response.json();
-
-      setProfile({
-        headline: data.headline || "",
-        location: data.location || "",
-        bio: data.bio || "",
-        skills: data.skills || "",
-        education: data.education || "",
-        experience: data.experience || "",
-      });
-    } catch (error) {
-      setMessage("Unable to load your profile.");
-    }
-  };
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -100,7 +100,7 @@ function Profile() {
       });
 
       setMessage("Profile saved successfully.");
-    } catch (error) {
+    } catch {
       setMessage("Unable to connect to the server.");
     } finally {
       setSaving(false);
@@ -118,15 +118,13 @@ function Profile() {
       <section className="profile-card">
         <div className="profile-header">
           <div>
-
             <button
-  className="back-button"
-  type="button"
-  onClick={() => navigate("/dashboard")}
->
-  ← Back to dashboard
-</button>
-
+              className="back-button"
+              type="button"
+              onClick={() => navigate("/dashboard")}
+            >
+              ← Back to dashboard
+            </button>
 
             <h1>CareerConnect</h1>
             <p>Build your professional profile</p>
