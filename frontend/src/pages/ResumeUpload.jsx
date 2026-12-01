@@ -105,34 +105,34 @@ function ResumeUpload() {
       return;
     }
 
+    const loadResume = async () => {
+      try {
+        setLoading(true);
+
+        const response = await fetch(
+          `http://localhost:8000/resumes/${userId}`
+        );
+
+        if (response.status === 404) {
+          setResume(null);
+          return;
+        }
+
+        if (!response.ok) {
+          throw new Error("Could not load resume.");
+        }
+
+        const data = await response.json();
+        setResume(data);
+      } catch {
+        setMessage("Unable to load your resume.");
+      } finally {
+        setLoading(false);
+      }
+    };
+
     loadResume();
   }, [userId, navigate]);
-
-  const loadResume = async () => {
-    try {
-      setLoading(true);
-
-      const response = await fetch(
-        `http://localhost:8000/resumes/${userId}`
-      );
-
-      if (response.status === 404) {
-        setResume(null);
-        return;
-      }
-
-      if (!response.ok) {
-        throw new Error("Could not load resume.");
-      }
-
-      const data = await response.json();
-      setResume(data);
-    } catch {
-      setMessage("Unable to load your resume.");
-    } finally {
-      setLoading(false);
-    }
-  };
 
   const handleUpload = async (event) => {
     event.preventDefault();
