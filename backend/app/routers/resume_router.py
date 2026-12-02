@@ -1,3 +1,4 @@
+from app.security import get_current_user
 import os
 import uuid
 
@@ -7,7 +8,7 @@ from sqlalchemy.orm import Session
 from supabase import create_client
 
 from app.database import get_db
-from app.models import Resume, User
+from app.models import Resume, User, JobApplication, JobPosting
 from app.schemas import ResumeResponse
 
 load_dotenv()
@@ -58,8 +59,35 @@ def get_user_or_404(user_id: int, db: Session) -> User:
     return user
 
 
+
+def check_resume_access(user_id: int, current_user: User, db: Session):
+    if current_user.id == user_id:
+        return
+
+    application = (
+        db.query(JobApplication)
+        .join(JobPosting, JobApplication.job_id == JobPosting.id)
+        .filter(
+            JobApplication.user_id == user_id,
+            JobPosting.recruiter_id == current_user.id,
+        )
+        .first()
+    )
+
+    if not application:
+        raise HTTPException(
+            status_code=403,
+            detail="You cannot access this user's resume.",
+        )
+
+
 @router.get("/{user_id}", response_model=ResumeResponse)
-def get_resume(user_id: int, db: Session = Depends(get_db)):
+def get_resume(
+    user_id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    check_resume_access(user_id, current_user, db)
     get_user_or_404(user_id, db)
 
     resume = db.query(Resume).filter(Resume.user_id == user_id).first()
@@ -71,7 +99,12 @@ def get_resume(user_id: int, db: Session = Depends(get_db)):
 
 
 @router.get("/{user_id}/view")
-def view_resume(user_id: int, db: Session = Depends(get_db)):
+def view_resume(
+    user_id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    check_resume_access(user_id, current_user, db)
     get_user_or_404(user_id, db)
 
     resume = db.query(Resume).filter(Resume.user_id == user_id).first()
@@ -87,7 +120,14 @@ async def upload_or_replace_resume(
     user_id: int,
     file: UploadFile = File(...),
     db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
 ):
+    if current_user.id != user_id:
+        raise HTTPException(
+            status_code=403,
+            detail="You cannot modify another user's resume",
+        )
+
     get_user_or_404(user_id, db)
 
     if file.content_type != "application/pdf":
@@ -155,7 +195,17 @@ async def upload_or_replace_resume(
 
 
 @router.delete("/{user_id}", status_code=204)
-def delete_resume(user_id: int, db: Session = Depends(get_db)):
+def delete_resume(
+    user_id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    if current_user.id != user_id:
+        raise HTTPException(
+            status_code=403,
+            detail="You cannot delete another user's resume",
+        )
+
     get_user_or_404(user_id, db)
 
     resume = db.query(Resume).filter(Resume.user_id == user_id).first()

@@ -69,6 +69,7 @@ function AiFeedback({ feedback }) {
 function ResumeUpload() {
   const navigate = useNavigate();
   const userId = localStorage.getItem("user_id");
+  const token = localStorage.getItem("access_token");
 
   const [resume, setResume] = useState(null);
   const [file, setFile] = useState(null);
@@ -110,7 +111,10 @@ function ResumeUpload() {
         setLoading(true);
 
         const response = await fetch(
-          `http://localhost:8000/resumes/${userId}`
+          `http://localhost:8000/resumes/${userId}`,
+        {
+          headers: { Authorization: `Bearer ${token}` },
+        }
         );
 
         if (response.status === 404) {
@@ -132,7 +136,7 @@ function ResumeUpload() {
     };
 
     loadResume();
-  }, [userId, navigate]);
+  }, [userId, navigate, token]);
 
   const handleUpload = async (event) => {
     event.preventDefault();
@@ -158,6 +162,7 @@ function ResumeUpload() {
         `http://localhost:8000/resumes/${userId}`,
         {
           method: "POST",
+          headers: { Authorization: `Bearer ${token}` },
           body: formData,
         }
       );
@@ -190,7 +195,10 @@ function ResumeUpload() {
 
     try {
       const response = await fetch(
-        `http://localhost:8000/resumes/${userId}/view`
+        `http://localhost:8000/resumes/${userId}/view`,
+        {
+          headers: { Authorization: `Bearer ${token}` },
+        }
       );
 
       const data = await response.json();
@@ -223,6 +231,7 @@ function ResumeUpload() {
         `http://localhost:8000/resumes/${userId}`,
         {
           method: "DELETE",
+          headers: { Authorization: `Bearer ${token}` },
         }
       );
 

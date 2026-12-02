@@ -18,6 +18,7 @@ function Profile() {
 
   const navigate = useNavigate();
   const userId = localStorage.getItem("user_id");
+  const token = localStorage.getItem("access_token");
 
   useEffect(() => {
     if (!userId) {
@@ -77,7 +78,7 @@ function Profile() {
         {
           method: "PUT",
           headers: {
-            "Content-Type": "application/json",
+            "Content-Type": "application/json", Authorization: `Bearer ${token}`,
           },
           body: JSON.stringify(profile),
         }

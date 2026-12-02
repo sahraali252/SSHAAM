@@ -320,6 +320,48 @@ Relevant external services are mocked during automated testing to allow consiste
 
 Automated tests alone do not establish the accuracy or relevance of every live AI-generated response.
 
+### Sprint 4 Final Local Regression Testing
+
+Regression testing was conducted on December 1–2, 2026, following backend authentication and authorization improvements.
+
+| Validation Metric | Result |
+|---|---|
+| AI Resume Feedback | 19/19 passed |
+| AI Job Matching | 15/15 passed |
+| AI Mock Interview | 17/17 passed |
+| Total AI backend tests | 51/51 passed |
+| AI test execution time | 1.45 seconds |
+| Total backend tests | 147/147 passed |
+| Total frontend tests | 89/89 passed |
+| Frontend test files | 14/14 passed |
+| Combined backend and frontend tests | 236/236 passed |
+| Static analysis errors | 0 |
+| Static analysis warnings | 3 |
+| Production build | Successful |
+
+The AI regression tests verified authentication, authorization,
+input validation, privacy protection, structured response
+validation, and external service failure handling.
+
+Fourteen additional security tests were introduced.
+
+Six tests cover profile updates and resume upload and deletion.
+Eight additional tests cover authenticated resume retrieval
+and viewing, including authorized and unauthorized recruiter access.
+
+All 51 AI tests passed without regression. These tests are
+included in the total backend test count of 147.
+
+#### Validation Limitations
+
+- External AI services were mocked during automated testing.
+- Live Gemini response accuracy was not independently verified.
+#### CI Verification History
+
+- Commit 573722f: CI passed with 228 automated tests.
+- Commit cd06429: All four CI checks passed following resume access security improvements.
+- Final local regression: 236/236 automated tests passed.
+
 ### Supporting Evidence
 
 - [Backend CI Testing Evidence](https://github.com/sahraali252/SSHAAM/actions/runs/46502848673)
