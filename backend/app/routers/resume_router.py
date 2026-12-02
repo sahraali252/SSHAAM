@@ -1,3 +1,4 @@
+from app.security import get_current_user
 import os
 import uuid
 
@@ -87,7 +88,14 @@ async def upload_or_replace_resume(
     user_id: int,
     file: UploadFile = File(...),
     db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
 ):
+    if current_user.id != user_id:
+        raise HTTPException(
+            status_code=403,
+            detail="You cannot modify another user's resume",
+        )
+
     get_user_or_404(user_id, db)
 
     if file.content_type != "application/pdf":
@@ -155,7 +163,17 @@ async def upload_or_replace_resume(
 
 
 @router.delete("/{user_id}", status_code=204)
-def delete_resume(user_id: int, db: Session = Depends(get_db)):
+def delete_resume(
+    user_id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    if current_user.id != user_id:
+        raise HTTPException(
+            status_code=403,
+            detail="You cannot delete another user's resume",
+        )
+
     get_user_or_404(user_id, db)
 
     resume = db.query(Resume).filter(Resume.user_id == user_id).first()

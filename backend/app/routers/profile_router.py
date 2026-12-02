@@ -2,6 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from app.database import get_db
+from app.security import get_current_user
 from app.models import ProfessionalProfile, User
 from app.schemas import ProfessionalProfileResponse, ProfessionalProfileUpsert
 
@@ -34,7 +35,14 @@ def create_or_update_profile(
     user_id: int,
     profile_data: ProfessionalProfileUpsert,
     db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
 ):
+    if current_user.id != user_id:
+        raise HTTPException(
+            status_code=403,
+            detail="You cannot modify another user's profile",
+        )
+
     user = db.query(User).filter(User.id == user_id).first()
 
     if not user:

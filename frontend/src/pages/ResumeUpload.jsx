@@ -69,6 +69,7 @@ function AiFeedback({ feedback }) {
 function ResumeUpload() {
   const navigate = useNavigate();
   const userId = localStorage.getItem("user_id");
+  const token = localStorage.getItem("access_token");
 
   const [resume, setResume] = useState(null);
   const [file, setFile] = useState(null);
@@ -158,6 +159,7 @@ function ResumeUpload() {
         `http://localhost:8000/resumes/${userId}`,
         {
           method: "POST",
+          headers: { Authorization: `Bearer ${token}` },
           body: formData,
         }
       );
@@ -223,6 +225,7 @@ function ResumeUpload() {
         `http://localhost:8000/resumes/${userId}`,
         {
           method: "DELETE",
+          headers: { Authorization: `Bearer ${token}` },
         }
       );
 
