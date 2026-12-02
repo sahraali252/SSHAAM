@@ -322,7 +322,7 @@ Automated tests alone do not establish the accuracy or relevance of every live A
 
 ### Sprint 4 Final Local Regression Testing
 
-An additional regression testing session was conducted on December 1, 2026, following backend authentication and authorization improvements.
+Regression testing was conducted on December 1–2, 2026, following backend authentication and authorization improvements.
 
 | Validation Metric | Result |
 |---|---|
@@ -331,10 +331,10 @@ An additional regression testing session was conducted on December 1, 2026, foll
 | AI Mock Interview | 17/17 passed |
 | Total AI backend tests | 51/51 passed |
 | AI test execution time | 1.45 seconds |
-| Total backend tests | 139/139 passed |
+| Total backend tests | 147/147 passed |
 | Total frontend tests | 89/89 passed |
 | Frontend test files | 14/14 passed |
-| Combined backend and frontend tests | 228/228 passed |
+| Combined backend and frontend tests | 236/236 passed |
 | Static analysis errors | 0 |
 | Static analysis warnings | 3 |
 | Production build | Successful |
@@ -343,18 +343,24 @@ The AI regression tests verified authentication, authorization,
 input validation, privacy protection, structured response
 validation, and external service failure handling.
 
-Six additional security tests were introduced for profile
-updates and resume upload and deletion operations.
+Fourteen additional security tests were introduced.
+
+Six tests cover profile updates and resume upload and deletion.
+Eight additional tests cover authenticated resume retrieval
+and viewing, including authorized and unauthorized recruiter access.
 
 All 51 AI tests passed without regression. These tests are
-included in the total backend test count of 139.
+included in the total backend test count of 147.
 
 #### Validation Limitations
 
 - External AI services were mocked during automated testing.
 - Live Gemini response accuracy was not independently verified.
-- Resume read-access authorization requires further review.
-- GitHub Actions successfully verified commit 573722f in PR #104, with 228 passing tests.
+#### CI Verification History
+
+- Commit 573722f: CI passed with 228 automated tests.
+- Commit cd06429: All four CI checks passed following resume access security improvements.
+- Final local regression: 236/236 automated tests passed.
 
 ### Supporting Evidence
 

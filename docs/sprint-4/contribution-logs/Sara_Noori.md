@@ -23,6 +23,9 @@ I implemented the following improvements:
 - Ownership validation for profile modifications.
 - JWT authentication for resume uploads and deletion.
 - Ownership validation for resume modifications.
+- JWT authentication for resume retrieval and viewing.
+- Authorization for resume owners and associated recruiters.
+- Prevention of unauthorized resume access.
 - Updated existing tests to support authenticated requests.
 
 ## 3. Additional Automated Tests
@@ -35,11 +38,18 @@ I implemented the following improvements:
 | Resume upload authorization | 1 |
 | Resume deletion authentication | 1 |
 | Resume deletion authorization | 1 |
-| Total | 6 |
+| Resume read authentication | 2 |
+| Resume read authorization for unrelated users | 2 |
+| Authorized recruiter access | 2 |
+| Unauthorized recruiter access | 2 |
+| Total | 14 |
 
 The new tests initially failed because the required security
 controls were missing. After implementing the security
-improvements, all six tests passed.
+improvements, all six initial tests passed.
+
+Following reviewer feedback, eight additional resume access
+tests were added. All 25 resume tests passed.
 
 ## 4. Frontend Compatibility
 
@@ -55,13 +65,15 @@ All 89 existing frontend tests passed.
 
 | Metric | Before | After |
 |---|---:|---:|
-| Backend tests | 133 | 139 |
+| Backend tests | 133 | 147 |
 | Frontend tests | 89 | 89 |
-| Total automated tests | 222 | 228 |
+| Total automated tests | 222 | 236 |
 | Failed tests | 0 | 0 |
 
-All 228 automated tests passed locally and on GitHub Actions
-for commit 573722f.
+Initially, 228 automated tests passed for commit 573722f.
+Following the resume access improvements, all 236 automated
+tests passed locally. All four GitHub Actions checks passed
+for commit cd06429.
 
 ## 6. AI Feature Validation
 
@@ -98,6 +110,7 @@ Branch: sara/sprint4-testing
 
 - [Security improvements and testing](https://github.com/sahraali252/SSHAAM/commit/573722f)
 - [CI documentation update](https://github.com/sahraali252/SSHAAM/commit/cd20723)
+- [Resume viewing security improvements](https://github.com/sahraali252/SSHAAM/commit/cd06429)
 - [Pull Request #104](https://github.com/sahraali252/SSHAAM/pull/104)
 - [Backend CI Evidence](https://github.com/sahraali252/SSHAAM/actions/runs/46813274962)
 - [Frontend CI Evidence](https://github.com/sahraali252/SSHAAM/actions/runs/46813549336/job/143229462312)
@@ -113,7 +126,6 @@ I executed the tests and reviewed the resulting outputs.
 
 ## 10. Known Limitations
 
-- Resume read-access authorization requires further review.
 - Live Gemini response accuracy was not independently verified.
 - Three existing frontend lint warnings remain.
 - One additional GitHub Actions warning remains unclassified.
@@ -124,12 +136,12 @@ I executed the tests and reviewed the resulting outputs.
 ## 11. Contribution Summary
 
 My Sprint 4 contributions improved authentication and
-authorization for profile and resume modification operations.
+authorization for profile modifications and resume read/write operations.
 
-I added six security tests, increasing the backend test
-count from 133 to 139.
+I added fourteen security tests, increasing the backend test
+count from 133 to 147.
 
-All 228 automated tests passed, including 51 AI validation
+All 236 automated tests passed, including 51 AI validation
 tests. Static analysis completed with zero errors, and the
 production build succeeded.
 

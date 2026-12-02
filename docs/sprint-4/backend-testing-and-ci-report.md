@@ -35,6 +35,8 @@ ownership checks.
 - Added profile ownership validation.
 - Added JWT authentication to resume uploads and deletion.
 - Added resume ownership validation.
+- Secured resume retrieval and viewing with JWT authentication.
+- Restricted resume read access to owners and associated recruiters.
 - Updated frontend requests to include authorization headers.
 - Updated existing tests to support authenticated requests.
 
@@ -48,21 +50,27 @@ ownership checks.
 | Resume upload by another user | Passed |
 | Resume deletion without authentication | Passed |
 | Resume deletion by another user | Passed |
+| Resume retrieval without authentication | Passed |
+| Resume viewing without authentication | Passed |
+| Resume retrieval by unrelated job seeker | Passed |
+| Resume viewing by unrelated job seeker | Passed |
+| Resume retrieval by authorized recruiter | Passed |
+| Resume viewing by authorized recruiter | Passed |
+| Resume retrieval by unrelated recruiter | Passed |
+| Resume viewing by unrelated recruiter | Passed |
 
-Six new security tests were added.
+Fourteen new security tests were added in total.
 
 ## 6. Final Local Regression Testing
 
 | Metric | Result |
 |---|---|
 | Initial backend tests | 133 passed |
-| Final backend tests | 139 passed |
+| Final backend tests | 147 passed |
 | Frontend tests | 89 passed |
 | Frontend test files | 14 passed |
-| Combined tests | 228 passed |
+| Combined tests | 236 passed |
 | Failed tests | 0 |
-| Backend execution time | 3.49 seconds |
-| Frontend execution time | 3.72 seconds |
 
 ## 7. AI Feature Validation
 
@@ -73,7 +81,7 @@ Six new security tests were added.
 | Mock Interview | 17 passed |
 | Total AI tests | 51 passed |
 
-The 51 AI tests are included in the 139 backend tests.
+The 51 AI tests are included in the 147 backend tests.
 
 ## 8. Static Analysis and Production Build
 
@@ -123,9 +131,28 @@ for Pull Request #104.
 - Frontend CI: https://github.com/sahraali252/SSHAAM/actions/runs/46813549336/job/143229462312
 - Pull Request: https://github.com/sahraali252/SSHAAM/pull/104
 
+### Final CI Verification
+
+Following reviewer feedback, resume retrieval and viewing
+were secured and eight additional security tests were added.
+
+Commit: cd06429
+
+| Check | Result |
+|---|---|
+| Backend pull request workflow | Passed |
+| Backend push workflow | Passed |
+| Frontend pull request workflow | Passed |
+| Frontend push workflow | Passed |
+| Local backend tests | 147 passed |
+| Local frontend tests | 89 passed |
+| Combined local tests | 236 passed |
+| Merge conflicts | None |
+
+All four GitHub Actions checks passed successfully.
+
 ## 11. Known Limitations
 
-- Resume read-access authorization requires further review.
 - Live Gemini response accuracy was not independently verified.
 - Automated AI tests use mocked external services.
 - Three existing frontend lint warnings remain.
@@ -135,11 +162,11 @@ for Pull Request #104.
 
 ## 12. Conclusion
 
-Six additional security tests were introduced, increasing
-the backend test count from 133 to 139.
+Fourteen additional security tests were introduced, increasing
+the backend test count from 133 to 147.
 
-All 228 backend and frontend tests passed locally.
+All 236 backend and frontend tests passed locally.
 Static analysis completed with zero errors, and the
 production build succeeded.
 
-Remote CI verification completed successfully for commit 573722f.
+Remote CI verification completed successfully for commit cd06429.
