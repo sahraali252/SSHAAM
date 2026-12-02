@@ -36,7 +36,7 @@ def test_get_resume(client, users, storage, headers):
     user_id = users["seeker"].id
     assert upload(client, user_id, headers).status_code == 200
 
-    response = client.get(f"/resumes/{user_id}")
+    response = client.get(f"/resumes/{user_id}", headers=headers["seeker"])
 
     assert response.status_code == 200
     assert response.json()["original_filename"] == "resume.pdf"
@@ -58,7 +58,7 @@ def test_view_resume(client, users, storage, headers):
     user_id = users["seeker"].id
     assert upload(client, user_id, headers).status_code == 200
 
-    response = client.get(f"/resumes/{user_id}/view")
+    response = client.get(f"/resumes/{user_id}/view", headers=headers["seeker"])
 
     assert response.status_code == 200
     assert response.json()["url"] == "https://example.com/resume.pdf"
@@ -71,7 +71,7 @@ def test_delete_resume(client, users, storage, headers):
     response = client.delete(f"/resumes/{user_id}", headers=headers["seeker"])
 
     assert response.status_code == 204
-    assert client.get(f"/resumes/{user_id}").status_code == 404
+    assert client.get(f"/resumes/{user_id}", headers=headers["seeker"]).status_code == 404
     storage.remove.assert_called_once()
 
 
@@ -104,13 +104,13 @@ def test_reject_oversized_pdf(client, users, storage, headers):
 def test_missing_resume(client, users, storage, headers):
     user_id = users["seeker"].id
 
-    assert client.get(f"/resumes/{user_id}").status_code == 404
-    assert client.get(f"/resumes/{user_id}/view").status_code == 404
+    assert client.get(f"/resumes/{user_id}", headers=headers["seeker"]).status_code == 404
+    assert client.get(f"/resumes/{user_id}/view", headers=headers["seeker"]).status_code == 404
     assert client.delete(f"/resumes/{user_id}", headers=headers["seeker"]).status_code == 404
 
 
-def test_unknown_user(client, storage):
-    assert client.get("/resumes/999999").status_code == 404
+def test_unknown_user(client, storage, headers):
+    assert client.get("/resumes/999999", headers=headers["seeker"]).status_code == 403
 
 
 def test_upload_failure(client, users, storage, headers):
@@ -127,7 +127,7 @@ def test_signed_url_failure(client, users, storage, headers):
 
     storage.create_signed_url.return_value = {}
 
-    response = client.get(f"/resumes/{user_id}/view")
+    response = client.get(f"/resumes/{user_id}/view", headers=headers["seeker"])
 
     assert response.status_code == 500
 
@@ -141,7 +141,7 @@ def test_delete_failure(client, users, storage, headers):
     response = client.delete(f"/resumes/{user_id}", headers=headers["seeker"])
 
     assert response.status_code == 500
-    assert client.get(f"/resumes/{user_id}").status_code == 200
+    assert client.get(f"/resumes/{user_id}", headers=headers["seeker"]).status_code == 200
 
 
 def test_replace_cleanup_failure(client, users, storage, headers):
@@ -200,3 +200,60 @@ def test_resume_delete_rejects_other_user(client, users, headers, storage):
 
     assert response.status_code == 403
     storage.remove.assert_not_called()
+
+
+import pytest
+from app.models import JobApplication
+
+
+@pytest.mark.parametrize("suffix", ["", "/view"])
+def test_resume_read_requires_auth(client, users, storage, headers, suffix):
+    user_id = users["seeker"].id
+    assert upload(client, user_id, headers).status_code == 200
+    response = client.get(f"/resumes/{user_id}{suffix}")
+    assert response.status_code == 401
+
+
+@pytest.mark.parametrize("suffix", ["", "/view"])
+def test_resume_read_denies_other_user(client, users, storage, headers, suffix):
+    user_id = users["seeker"].id
+    assert upload(client, user_id, headers).status_code == 200
+    response = client.get(
+        f"/resumes/{user_id}{suffix}",
+        headers=headers["other"],
+    )
+    assert response.status_code == 403
+
+
+@pytest.mark.parametrize("suffix", ["", "/view"])
+def test_resume_read_allows_related_recruiter(
+    client, users, storage, headers, database, posting, suffix
+):
+    user_id = users["seeker"].id
+    assert upload(client, user_id, headers).status_code == 200
+
+    database.add(JobApplication(user_id=user_id, job_id=posting.id))
+    database.commit()
+
+    response = client.get(
+        f"/resumes/{user_id}{suffix}",
+        headers=headers["recruiter"],
+    )
+    assert response.status_code == 200
+
+
+@pytest.mark.parametrize("suffix", ["", "/view"])
+def test_resume_read_denies_unrelated_recruiter(
+    client, users, storage, headers, database, posting, suffix
+):
+    user_id = users["seeker"].id
+    assert upload(client, user_id, headers).status_code == 200
+
+    database.add(JobApplication(user_id=user_id, job_id=posting.id))
+    database.commit()
+
+    response = client.get(
+        f"/resumes/{user_id}{suffix}",
+        headers=headers["outsider"],
+    )
+    assert response.status_code == 403

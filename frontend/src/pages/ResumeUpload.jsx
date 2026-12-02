@@ -111,7 +111,10 @@ function ResumeUpload() {
         setLoading(true);
 
         const response = await fetch(
-          `http://localhost:8000/resumes/${userId}`
+          `http://localhost:8000/resumes/${userId}`,
+        {
+          headers: { Authorization: `Bearer ${token}` },
+        }
         );
 
         if (response.status === 404) {
@@ -133,7 +136,7 @@ function ResumeUpload() {
     };
 
     loadResume();
-  }, [userId, navigate]);
+  }, [userId, navigate, token]);
 
   const handleUpload = async (event) => {
     event.preventDefault();
@@ -192,7 +195,10 @@ function ResumeUpload() {
 
     try {
       const response = await fetch(
-        `http://localhost:8000/resumes/${userId}/view`
+        `http://localhost:8000/resumes/${userId}/view`,
+        {
+          headers: { Authorization: `Bearer ${token}` },
+        }
       );
 
       const data = await response.json();
