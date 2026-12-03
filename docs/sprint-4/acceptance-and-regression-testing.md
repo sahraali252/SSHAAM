@@ -5,6 +5,7 @@
 **Team:** SSHAAM  
 **Prepared by:** Hiba Tydrini  
 **Date:** December 1, 2026
+**Last updated:** December 3, 2026
 
 ## 1. Objective
 
@@ -197,25 +198,44 @@ I decided not to modify these areas further because doing so could introduce unn
 
 ## 8. Final Regression Testing
 
-After completing the additional tests and maintenance changes, I ran the complete backend and frontend test suites.
+After completing my additional tests and maintenance changes, I ran the complete backend and frontend test suites. I also repeated the testing process on December 3 after pulling the latest changes from main, including Sara's security improvements in PR #104.
 
-| Quality metric | Initial result | Final result |
+| Quality metric | Initial result | After my contribution | Final team result |
+|---|---:|---:|---:|
+| Backend tests | 102 | 133 | 147 |
+| Frontend tests | 81 | 89 | 89 |
+| Frontend test files | 13 | 14 | 14 |
+| Total automated tests | 183 | 222 | 236 |
+| Backend coverage | 80% | 93% | 93% |
+| Frontend statement coverage | Not measured | 68.55% | 68.51% |
+| Failed tests | 0 | 0 | 0 |
+| Static analysis warnings | 4 | 3 | 3 |
+| Static analysis errors | 0 | 0 | 0 |
+| Reported npm vulnerabilities | 2 | 0 | 0 |
+| Production build | Passed | Passed | Passed |
+
+My contribution increased the total number of automated tests from 183 to 222. Sara later added 14 backend tests as part of her security improvements.
+
+The final local regression testing session on main (commit c9abf6f) confirmed that all 236 automated tests passed.
+
+### Final Coverage Results
+
+| Backend module | After my contribution | Final coverage |
 |---|---:|---:|
-| Backend tests | 102 | 133 |
-| Frontend tests | 81 | 89 |
-| Frontend test files | 13 | 14 |
-| Total automated tests | 183 | 222 |
-| Backend coverage | 80% | 93% |
-| Frontend statement coverage | Not measured | 68.55% |
-| Failed tests | 0 | 0 |
-| Static analysis warnings | 4 | 3 |
-| Static analysis errors | 0 | 0 |
-| Reported npm vulnerabilities | 2 | 0 |
-| Production build | Passed | Passed |
+| Job search router | 100% | 100% |
+| Professional profile router | 100% | 97% |
+| Resume router | 99% | 98% |
+| Reminder command | 91% | 91% |
+| Overall backend coverage | 93% | 93% |
 
-All 222 automated tests passed during the final local regression testing session.
+| Frontend metric | After my contribution | Final coverage |
+|---|---:|---:|
+| Statements | 68.55% | 68.51% |
+| Branches | 64.94% | 65.44% |
+| Functions | 73.39% | 73.39% |
+| Lines | 68.47% | 68.43% |
 
-A separate frontend coverage run also confirmed that all 89 frontend tests passed.
+The small changes in coverage followed the additional profile and resume security changes. All tests continued to pass.
 
 ### Testing Commands
 
@@ -290,6 +310,14 @@ A code review was requested from Sahra Ali. PR #102 was successfully merged into
 - [Dependency security audit](testing-evidence/security-audit.txt)
 - [Production build results](testing-evidence/build.txt)
 
+### Final Regression Testing – December 3, 2026
+
+- [Backend tests and coverage](testing-evidence/final-regression/backend-tests.txt)
+- [Frontend tests and coverage](testing-evidence/final-regression/frontend-coverage.txt)
+- [Static analysis](testing-evidence/final-regression/static-analysis.txt)
+- [Dependency security audit](testing-evidence/final-regression/security-audit.txt)
+- [Production build](testing-evidence/final-regression/build.txt)
+
 ### Individual GitHub Contributions
 
 | Contribution | Evidence |
@@ -316,27 +344,29 @@ A code review was requested from Sahra Ali. PR #102 was successfully merged into
 ## 11. Limitations and Remaining Issues
 
 - External services such as Gemini, Supabase and Himalayas were mocked in relevant automated tests.
-- Frontend statement coverage reached 68.55%, with some areas requiring additional tests.
+- Final frontend statement coverage reached 68.51%, with some areas requiring additional tests.
 - No initial frontend coverage percentage was recorded for comparison.
 - Three frontend static analysis warnings remain.
 - One Python dependency deprecation warning remains.
-- Authentication and ownership enforcement on profile and resume endpoints require further review.
-- Passing automated tests does not guarantee that every possible application scenario is covered.
+- Authentication and ownership concerns identified during the initial testing were addressed through security improvements in PR #104. All backend tests passed after these changes.
+- Passing automated tests does not guarantee that every possible application scenario or security issue is covered.
 - PR #102 and PR #103 were successfully merged into main. Teammate review feedback was received on PR #103, although formal approval of PR #102 was not confirmed.
 - 
 ## 12. Conclusion
 
 My main contribution during Sprint 4 was improving the testing and reliability of CareerConnect.
 
-I added 39 automated tests, including 31 backend tests and eight frontend tests. Backend coverage increased from 80% to 93%, while the final frontend statement coverage reached 68.55%.
+I added 39 automated tests, including 31 backend tests and eight frontend tests. This increased the total number of tests from 183 to 222 and improved backend coverage from 80% to 93%.
 
 The job search page reached 97.97% statement coverage after the additional frontend tests.
 
-The final local testing session resulted in 222 passing tests, zero static analysis errors, zero reported npm vulnerabilities and a successful production build.
+After Sara's security improvements were merged, I pulled the latest version of main and repeated the regression testing. All 236 automated tests passed, with 93% backend coverage and 68.51% frontend statement coverage.
 
-Both backend and frontend GitHub Actions checks also passed for the tested pull request revision.
+The final local verification also confirmed zero static analysis errors, zero reported npm vulnerabilities and a successful production build.
 
-This helped improve the overall software quality of CareerConnect and provided additional evidence that the existing and newly implemented features work under the tested conditions.
+Both backend and frontend GitHub Actions checks passed for my tested pull request revision.
+
+This work helped improve the overall reliability of CareerConnect and verify that the existing features continued working after the Sprint 4 changes.
 
 ## Repository Reference
 

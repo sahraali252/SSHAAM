@@ -186,20 +186,21 @@ Relevant external dependencies were mocked to allow automated
 testing without requiring live external API credentials.
 
 During final quality assurance, Hiba added 31 backend tests
-and eight frontend tests to improve testing coverage.
+and eight frontend tests to improve testing coverage. Sara
+later added 14 backend tests as part of her security improvements.
 
-| Testing Metric | Initial Result | Final Result |
-|---|---:|---:|
-| Backend tests | 102 | 133 |
-| Frontend tests | 81 | 89 |
-| Frontend test files | 13 | 14 |
-| Total automated tests | 183 | 222 |
-| Backend coverage | 80% | 93% |
-| Frontend statement coverage | Not measured | 68.55% |
-| Failed tests | 0 | 0 |
+| Testing Metric | Initial Result | After Hiba's Testing | Final Result |
+|---|---:|---:|---:|
+| Backend tests | 102 | 133 | 147 |
+| Frontend tests | 81 | 89 | 89 |
+| Frontend test files | 13 | 14 | 14 |
+| Total automated tests | 183 | 222 | 236 |
+| Backend coverage | 80% | 93% | 93% |
+| Frontend statement coverage | Not measured | 68.55% | 68.51% |
+| Failed tests | 0 | 0 | 0 |
 
-All 222 automated tests passed during the final local
-regression testing session.
+All 236 automated tests passed during the final local
+regression testing session on December 3, 2026.
 
 Backend coverage was measured using Pytest-cov, while frontend
 coverage was measured using Vitest and the V8 coverage provider.
@@ -211,7 +212,7 @@ Detailed testing scenarios, expected results, actual results,
 coverage measurements and supporting evidence are documented
 in the Acceptance and Regression Testing Report.
 
-**Evidence:** [PR #102](https://github.com/sahraali252/SSHAAM/pull/102)
+**Evidence:** [PR #102](https://github.com/sahraali252/SSHAAM/pull/102) and [PR #104](https://github.com/sahraali252/SSHAAM/pull/104)
 
 ### 3.2 Continuous Integration
 
@@ -269,18 +270,21 @@ The final recorded quality results were:
 
 | Quality Metric | Result |
 |---|---|
-| Backend tests | 133/133 passing |
+| Backend tests | 147/147 passing |
 | Frontend test files | 14/14 passing |
 | Frontend individual tests | 89/89 passing |
-| Total automated tests | 222/222 passing |
+| Total automated tests | 236/236 passing |
 | Backend coverage | 93% |
-| Frontend statement coverage | 68.55% |
+| Frontend statement coverage | 68.51% |
 | Static analysis errors | 0 |
 | Static analysis warnings | 3 |
 | Reported npm vulnerabilities | 0 |
 | Production build | Successful |
-| Frontend CI workflow | Passed |
-| Backend CI workflow | Passed |
+| Frontend CI workflow (PR #102) | Passed |
+| Backend CI workflow (PR #102) | Passed |
+
+The final local results were verified on December 3, 2026,
+after pulling the latest changes from main.
 
 The number of static analysis warnings decreased from
 16 to three, representing an overall reduction of 81.25%.
@@ -336,6 +340,16 @@ Sara Noori reviewed PR #103 and provided feedback on the
 testing documentation. PR #103 was merged into main on
 December 1, 2026.
 
+Pull Request #104 introduced additional backend security
+improvements related to profile and resume access, along
+with 14 additional backend tests.
+
+The pull request was successfully merged into main.
+Following the merge, Hiba repeated the complete local
+regression testing process and confirmed that all 236
+automated tests passed.
+
+
 ### 3.5 Repository Organization
 
 We improved repository organization by maintaining separate
@@ -375,6 +389,7 @@ Supporting pull requests and workflow results:
 - [Static Analysis Maintenance — PR #101](https://github.com/sahraali252/SSHAAM/pull/101)
 - [Automated Testing and Quality Assurance — PR #102](https://github.com/sahraali252/SSHAAM/pull/102)
 - [Final Testing Documentation — PR #103](https://github.com/sahraali252/SSHAAM/pull/103)
+- [Backend Security Improvements and Testing — PR #104](https://github.com/sahraali252/SSHAAM/pull/104)
 - [Previous Frontend CI Workflow](https://github.com/sahraali252/SSHAAM/actions/runs/46536289293)
 - [Previous Backend CI Workflow](https://github.com/sahraali252/SSHAAM/actions/runs/46502848673)
 - [PR #102 CI Checks](https://github.com/sahraali252/SSHAAM/pull/102/checks)
@@ -528,8 +543,9 @@ or documentation responsibilities.
 | Amine Ait Yakoub | Full-stack feature development, Gemini API integration, AI resume feedback, AI job matching, job sharing, duplicate application prevention, AI mock interview practice, automated testing, and feature documentation. |
 | Aya Lakhoitri | GitHub project-board organization, user stories, task assignments, milestone management, repository organization, AI log structure, and formal reviews of PR #99 and PR #100. |
 | Melissa Luk | Meeting minutes, project documentation, repository organization, and project management support. |
-| Hiba Tydrini | Backend and frontend quality assurance, development of 39 additional automated tests, backend coverage improvement from 80% to 93%, frontend coverage measurement at 68.55%, acceptance and regression testing, verification of 222 passing tests, dependency security maintenance, static analysis improvements, CI verification, testing documentation, individual contribution reporting, PR #102 and PR #103. |
-| Sara Noori | Assigned responsibilities involving frontend quality assurance, continuous integration, testing, and code review support. |
+| Hiba Tydrini | Backend and frontend quality assurance, development of 39 additional automated tests, backend coverage improvement from 80% to 93%, frontend coverage measurement, acceptance and regression testing, dependency security maintenance, static analysis improvements, CI verification, testing documentation, individual contribution reporting, PR #102 and PR #103, and final local verification of all 236 passing tests. |
+| Sara Noori | Backend security improvements, authentication and ownership verification for profile and resume endpoints, development of 14 additional backend tests, AI feature validation, regression testing, CI verification, testing documentation, code review of PR #103, and PR #104. |
+
 
 Individual contribution logs and PDF reports provide additional
 details regarding each team member's completed activities.
@@ -562,16 +578,17 @@ AI-enhanced features, job-sharing functionality, and improved
 duplicate application prevention.
 
 We also improved software quality through corrective
-maintenance, automated testing, static analysis integration,
-code reviews, repository organization, and technical
-documentation.
+maintenance, automated testing, backend security improvements,
+static analysis integration, code reviews, repository
+organization, and technical documentation.
 
-The final testing results included 133 passing backend tests
-and 89 passing frontend tests, for a total of 222 successful
-automated tests.
+The final local testing results included 147 passing backend
+tests and 89 passing frontend tests, for a total of 236
+successful automated tests.
 
-Backend coverage increased from 80% to 93%, while frontend
-statement coverage reached 68.55%.
+The total number of automated tests increased from 183 to 236.
+Backend coverage increased from 80% to 93%, while final
+frontend statement coverage reached 68.51%.
 
 Static analysis warnings decreased from 16 to three,
 with zero remaining static analysis errors.
@@ -579,8 +596,8 @@ with zero remaining static analysis errors.
 The frontend dependency security audit reported zero
 vulnerabilities after the dependency updates.
 
-Both backend and frontend CI checks passed for PR #102,
-and the production build completed successfully.
+Both backend and frontend CI checks passed for PR #102.
+The final local production build also completed successfully.
 
 The Sprint 4 implementation demonstrates the application
 of software engineering principles, collaborative development,

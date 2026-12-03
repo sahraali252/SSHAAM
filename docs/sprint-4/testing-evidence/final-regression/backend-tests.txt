@@ -1,0 +1,39 @@
+........................................................................ [ 48%]
+........................................................................ [ 97%]
+...                                                                      [100%]
+=============================== warnings summary ===============================
+../.venv312/lib/python3.12/site-packages/passlib/utils/__init__.py:854
+  /Users/hibat/Documents/GitHub/SSHAAM/.venv312/lib/python3.12/site-packages/passlib/utils/__init__.py:854: DeprecationWarning: 'crypt' is deprecated and slated for removal in Python 3.13
+    from crypt import crypt as _crypt
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+______________ coverage: platform darwin, python 3.12.16-final-0 _______________
+
+Name                                           Stmts   Miss  Cover   Missing
+----------------------------------------------------------------------------
+app/__init__.py                                    0      0   100%
+app/database.py                                   14      4    71%   26-30
+app/main.py                                       44      0   100%
+app/migrations.py                                 10      0   100%
+app/models.py                                     67      0   100%
+app/reminders.py                                  11      1    91%   16
+app/routers/__init__.py                            0      0   100%
+app/routers/ai_router.py                          72      0   100%
+app/routers/application_router.py                 50      9    82%   26, 55-68, 102, 122
+app/routers/auth_router.py                        27      2    93%   23, 56
+app/routers/jobs_router.py                        42      0   100%
+app/routers/notification_router.py                28      0   100%
+app/routers/profile_router.py                     29      1    97%   49
+app/routers/public_job_postings_router.py          9      0   100%
+app/routers/recruiter_applications_router.py      64     26    59%   33-48, 98-185
+app/routers/recruiter_postings_router.py          57     17    70%   45, 86-105, 117-119, 167-180
+app/routers/resume_router.py                     101      2    98%   39, 57
+app/schemas.py                                   178      4    98%   42, 44, 60, 250
+app/security.py                                   30      3    90%   24, 40, 58
+app/services/__init__.py                           0      0   100%
+app/services/ai_service.py                       123      3    98%   160, 183, 301
+app/services/notifications.py                     47      3    94%   62, 82-83
+----------------------------------------------------------------------------
+TOTAL                                           1003     75    93%
+147 passed, 1 warning in 6.96s

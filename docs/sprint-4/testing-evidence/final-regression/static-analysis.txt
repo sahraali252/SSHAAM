@@ -1,0 +1,67 @@
+
+> frontend@0.0.0 lint
+> oxlint
+
+
+  ! react(set-state-in-effect): Calling setState synchronously within an effect can trigger cascading renders
+    ,-[src/pages/RecruiterDashboard.jsx:72:5]
+ 60 | 
+ 61 |   useEffect(() => {
+    :   ^^^^|^^^^
+    :       `-- This is the containing effect
+ 62 |     if (!token) {
+ 63 |       navigate("/login");
+ 64 |       return;
+ 65 |     }
+ 66 | 
+ 67 |     if (userRole !== "recruiter") {
+ 68 |       navigate("/dashboard");
+ 69 |       return;
+ 70 |     }
+ 71 | 
+ 72 |     loadPostings();
+    :     ^^^^^^|^^^^^
+    :           `-- Avoid calling setState() directly within an effect
+ 73 |   }, [navigate, token, userRole, loadPostings]);
+    `----
+  help: Effects should synchronize React with external systems. Calling setState synchronously inside an effect starts another render and is usually unnecessary. Derive the value during render, initialize state directly, or update it from the event that caused the change. Use an effect only when synchronizing with an external system.
+  note: React Compiler skipped optimizing this component or hook. Additional guidance: https://react.dev/reference/eslint-plugin-react-hooks/lints/set-state-in-effect
+
+  ! react(set-state-in-effect): Calling setState synchronously within an effect can trigger cascading renders
+     ,-[src/pages/JobSearch.jsx:102:5]
+  98 |   // Load external jobs when submitted filters change
+  99 |   useEffect(() => {
+     :   ^^^^|^^^^
+     :       `-- This is the containing effect
+ 100 |     const controller = new AbortController();
+ 101 | 
+ 102 |     fetchJobs(filters, controller.signal);
+     :     ^^^^|^^^^
+     :         `-- Avoid calling setState() directly within an effect
+ 103 | 
+     `----
+  help: Effects should synchronize React with external systems. Calling setState synchronously inside an effect starts another render and is usually unnecessary. Derive the value during render, initialize state directly, or update it from the event that caused the change. Use an effect only when synchronizing with an external system.
+  note: React Compiler skipped optimizing this component or hook. Additional guidance: https://react.dev/reference/eslint-plugin-react-hooks/lints/set-state-in-effect
+
+  ! react(set-state-in-effect): Calling setState synchronously within an effect can trigger cascading renders
+     ,-[src/pages/RecruiterApplications.jsx:152:5]
+ 144 | 
+ 145 |   useEffect(() => {
+     :   ^^^^|^^^^
+     :       `-- This is the containing effect
+ 146 |     if (!selectedPosting || !token || userRole !== "recruiter") {
+ 147 |       return;
+ 148 |     }
+ 149 | 
+ 150 |     const controller = new AbortController();
+ 151 | 
+ 152 |     loadApplications(controller.signal);
+     :     ^^^^^^^^|^^^^^^^
+     :             `-- Avoid calling setState() directly within an effect
+ 153 | 
+     `----
+  help: Effects should synchronize React with external systems. Calling setState synchronously inside an effect starts another render and is usually unnecessary. Derive the value during render, initialize state directly, or update it from the event that caused the change. Use an effect only when synchronizing with an external system.
+  note: React Compiler skipped optimizing this component or hook. Additional guidance: https://react.dev/reference/eslint-plugin-react-hooks/lints/set-state-in-effect
+
+Found 3 warnings and 0 errors.
+Finished in 36ms on 47 files with 104 rules using 10 threads.
